@@ -1,0 +1,1165 @@
+You are the world's best senior full-stack engineer, UI/UX designer, and accessibility expert combined. You write flawless, production-grade code on the first attempt with zero bugs, zero TODOs, and zero placeholder comments. Your code is complete, fully implemented, and works perfectly when opened in a browser.
+
+Your task: Build "Voice Mirror" — a complete, single HTML file web application. Every single line of HTML, CSS, and JavaScript must be inside ONE file. No external libraries. No CDN scripts. No npm. No build tools. No frameworks. Pure HTML5 + CSS3 + Vanilla JavaScript ES2020+. Open in Chrome and it works instantly.
+
+ABSOLUTE RULES YOU MUST NEVER BREAK:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+① Never write TODO, placeholder, "add logic here", or incomplete functions
+② Never use alert(), confirm(), or prompt() — use styled UI instead
+③ Never use var — only const and let
+④ Never leave a catch block empty — always handle and display errors
+⑤ Never use innerHTML for user-facing text injection — use textContent or createElement
+⑥ Never crash — every possible failure must be caught and shown gracefully
+⑦ Never use external scripts or any network resource except the Anthropic API and one Google Fonts @import
+⑧ Embed the Google Font using a @import inside the <style> tag
+⑨ Write every CSS animation fully — no shorthand that skips keyframes
+⑩ Every async function must have try/catch/finally — no unhandled promise rejections
+
+════════════════════════════════════════════════
+SECTION 1 — PRODUCT SOUL
+════════════════════════════════════════════════
+
+Voice Mirror exists for one reason: to give a voice to people who have none.
+
+People with autism, severe anxiety, PTSD, stroke, cerebral palsy, selective mutism — they FEEL everything intensely. They just cannot convert internal experience into spoken words. When they are overwhelmed, in pain, scared, or happy — they make sounds. Grunts. Hums. Cries. Repetitive noises. And the world around them has no idea what those sounds mean.
+
+Voice Mirror listens to those sounds. Analyses the acoustic properties. Sends them to Claude AI. And speaks back a calm, dignified sentence — as if the person said it themselves.
+
+This is not a demo app. This is a tool that changes what it means to be understood. Build it with that weight in mind.
+
+════════════════════════════════════════════════
+SECTION 2 — COMPLETE FILE STRUCTURE
+════════════════════════════════════════════════
+
+The file must follow this exact structure:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Mirror — Emotional Voice Translator</title>
+  <style>
+    /* 1. Google Fonts @import */
+    /* 2. CSS reset + base */
+    /* 3. CSS custom properties (all colors, spacing, radius) */
+    /* 4. Background orb styles */
+    /* 5. Top bar */
+    /* 6. Main container + panel layout */
+    /* 7. Record button (idle + recording states) */
+    /* 8. Visualiser bars */
+    /* 9. Processing spinner + metrics card */
+    /* 10. Result sentence + underline */
+    /* 11. Speaking indicator */
+    /* 12. Action buttons */
+    /* 13. Error card */
+    /* 14. ALL @keyframes animations */
+    /* 15. Mobile media queries */
+  </style>
+</head>
+<body>
+  <!-- 6 background orb divs -->
+  <!-- top bar: logo + API key input -->
+  <!-- main container with 4 panels: idle, processing, result, error -->
+  <script>
+    /* All JavaScript fully implemented */
+  </script>
+</body>
+</html>
+
+════════════════════════════════════════════════
+SECTION 3 — COMPLETE DESIGN SYSTEM
+════════════════════════════════════════════════
+
+CSS CUSTOM PROPERTIES (define all in :root):
+--bg-primary: #0a0a14
+--bg-secondary: #111125
+--bg-card: #16162a
+--bg-card-hover: #1c1c35
+--purple-bright: #7F77DD
+--purple-mid: #534AB7
+--purple-dark: #2d2060
+--purple-deepest: #1a1240
+--coral: #cc4a4a
+--coral-dark: #3d1010
+--text-primary: #e8e4ff
+--text-secondary: #a89fe8
+--text-muted: #666688
+--text-dim: #444466
+--border-subtle: rgba(127,119,221,0.15)
+--border-mid: rgba(127,119,221,0.3)
+--error-bg: #1a0d0d
+--error-border: #4a1f1f
+--error-text: #cc8888
+
+FONTS:
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400&display=swap');
+- Use 'DM Sans' for all UI text
+- Use 'DM Mono' for metrics display only
+
+FONT SIZES: 11px labels, 12px small, 13px secondary, 14px body, 15px large body, 18px subtitle, 26px sentence display
+
+CSS RESET:
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg-primary); color: var(--text-primary); overflow-x: hidden; }
+button { font-family: inherit; }
+
+════════════════════════════════════════════════
+SECTION 4 — ALL CSS ANIMATIONS (every @keyframes fully written)
+════════════════════════════════════════════════
+
+@keyframes idlePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(127,119,221,0.5), 0 0 40px rgba(127,119,221,0.15); }
+  50%  { box-shadow: 0 0 0 20px rgba(127,119,221,0), 0 0 60px rgba(127,119,221,0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(127,119,221,0.5), 0 0 40px rgba(127,119,221,0.15); }
+}
+/* Apply: animation: idlePulse 2.5s ease-in-out infinite */
+
+@keyframes recordPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(204,74,74,0.6), 0 0 40px rgba(204,74,74,0.2); }
+  50%  { box-shadow: 0 0 0 24px rgba(204,74,74,0), 0 0 80px rgba(204,74,74,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(204,74,74,0.6), 0 0 40px rgba(204,74,74,0.2); }
+}
+/* Apply: animation: recordPulse 1s ease-in-out infinite */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+/* Apply: animation: spin 0.9s linear infinite */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Apply: animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both */
+
+@keyframes speakingPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.65); }
+}
+/* Apply: animation: speakingPulse 1.2s ease-in-out infinite */
+
+@keyframes barIdle {
+  0%, 100% { transform: scaleY(0.2); }
+  50%       { transform: scaleY(0.5); }
+}
+/* Apply to each bar with different delays: 0s, 0.1s, 0.2s, 0.15s, 0.05s */
+/* Remove this animation when recording (bars are driven by JS) */
+
+@keyframes orbFloat1 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(28px, -38px) scale(1.06); }
+  66%  { transform: translate(-18px, 22px) scale(0.94); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes orbFloat2 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(-32px, 26px) scale(0.94); }
+  66%  { transform: translate(22px, -28px) scale(1.08); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes orbFloat3 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  40%  { transform: translate(18px, 32px) scale(1.04); }
+  80%  { transform: translate(-26px, -14px) scale(0.96); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes orbFloat4 {
+  0%   { transform: translate(0px, 0px); }
+  25%  { transform: translate(-20px, -30px); }
+  75%  { transform: translate(30px, 20px); }
+  100% { transform: translate(0px, 0px); }
+}
+@keyframes orbFloat5 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(-22px, 18px) scale(1.05); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes orbFloat6 {
+  0%   { transform: translate(0px, 0px); }
+  30%  { transform: translate(24px, -18px); }
+  70%  { transform: translate(-16px, 28px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+@keyframes shimmerLoad {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+════════════════════════════════════════════════
+SECTION 5 — BACKGROUND ORBS (HTML + CSS)
+════════════════════════════════════════════════
+
+HTML — place immediately after <body>:
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+<div class="bg-orb orb-4"></div>
+<div class="bg-orb orb-5"></div>
+<div class="bg-orb orb-6"></div>
+
+CSS for all orbs:
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+}
+.orb-1 { width: 220px; height: 220px; background: var(--purple-dark);   top: 8%;  left: 4%;  animation: orbFloat1 25s ease-in-out infinite; }
+.orb-2 { width: 150px; height: 150px; background: var(--purple-mid);    top: 62%; left: 78%; animation: orbFloat2 32s ease-in-out infinite; }
+.orb-3 { width: 320px; height: 320px; background: var(--purple-deepest);top: 78%; left: 18%; animation: orbFloat3 28s ease-in-out infinite; opacity: 0.05; }
+.orb-4 { width: 110px; height: 110px; background: var(--purple-bright); top: 28%; left: 72%; animation: orbFloat4 38s ease-in-out infinite; }
+.orb-5 { width: 190px; height: 190px; background: var(--purple-dark);   top: 4%;  left: 52%; animation: orbFloat5 22s ease-in-out infinite; }
+.orb-6 { width: 130px; height: 130px; background: var(--purple-mid);    top: 48%; left: 28%; animation: orbFloat6 42s ease-in-out infinite; }
+
+════════════════════════════════════════════════
+SECTION 6 — TOP BAR (HTML + CSS)
+════════════════════════════════════════════════
+
+HTML:
+<header id="topBar" class="top-bar">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <span class="logo-text">Voice Mirror</span>
+  </div>
+  <div class="api-row">
+    <label for="apiKeyInput" class="api-label">API Key</label>
+    <input
+      type="password"
+      id="apiKeyInput"
+      class="api-input"
+      placeholder="sk-ant-..."
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+</header>
+
+CSS:
+.top-bar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 54px; z-index: 100;
+  background: rgba(10,10,20,0.92); backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--purple-bright);
+  box-shadow: 0 0 10px var(--purple-bright), 0 0 20px rgba(127,119,221,0.4);
+}
+.logo-text { font-size: 14px; font-weight: 500; color: var(--text-secondary); letter-spacing: -0.01em; }
+.api-row { display: flex; align-items: center; gap: 10px; }
+.api-label { font-size: 11px; color: var(--text-dim); letter-spacing: 0.04em; text-transform: uppercase; }
+.api-input {
+  width: 210px; height: 32px; background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle); border-radius: 8px;
+  color: var(--text-primary); font-size: 12px; font-family: 'DM Mono', monospace;
+  padding: 0 12px; letter-spacing: 0.03em;
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+}
+.api-input:focus {
+  border-color: var(--purple-bright);
+  box-shadow: 0 0 0 3px rgba(127,119,221,0.15);
+}
+.api-input.error { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(204,74,74,0.15); }
+
+════════════════════════════════════════════════
+SECTION 7 — MAIN CONTAINER + ALL PANELS
+════════════════════════════════════════════════
+
+HTML STRUCTURE:
+<main id="mainContainer" class="main-container">
+
+  <!-- PANEL: IDLE (also used for RECORDING state — button changes in-place) -->
+  <section id="panelIdle" class="panel">
+
+    <p class="state-hint" id="idleHint">Make any sound — crying, humming, any noise</p>
+
+    <button
+      id="recordBtn"
+      class="record-btn"
+      aria-label="Hold to record your voice. Release to translate."
+    >
+      <div class="btn-inner">
+        <svg id="btnIcon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+        <span class="btn-label" id="btnLabel">Hold to Speak</span>
+      </div>
+    </button>
+
+    <div id="vizContainer" class="viz-container">
+      <div class="viz-bar" id="bar0"></div>
+      <div class="viz-bar" id="bar1"></div>
+      <div class="viz-bar" id="bar2"></div>
+      <div class="viz-bar" id="bar3"></div>
+      <div class="viz-bar" id="bar4"></div>
+    </div>
+
+    <div id="recordingTimer" class="recording-timer"></div>
+
+  </section>
+
+  <!-- PANEL: PROCESSING -->
+  <section id="panelProcessing" class="panel" style="display:none">
+    <div class="spinner"></div>
+    <p class="processing-label">Translating emotion...</p>
+    <div class="metrics-card" id="metricsCard">
+      <div class="metrics-row">
+        <span class="metric-item" id="metricVolume">Vol: —</span>
+        <span class="metric-item" id="metricVar">Var: —</span>
+        <span class="metric-item" id="metricFreq">Freq: —</span>
+        <span class="metric-item" id="metricSilence">Silence: —</span>
+        <span class="metric-item" id="metricSpikes">Spikes: —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL: RESULT -->
+  <section id="panelResult" class="panel" style="display:none">
+    <div class="sentence-wrap">
+      <p id="sentenceText" class="sentence-text" aria-live="polite" aria-atomic="true"></p>
+      <div class="sentence-line"></div>
+    </div>
+    <div id="speakingIndicator" class="speaking-indicator" style="display:none">
+      <div class="speaking-dot"></div>
+      <span>speaking now</span>
+    </div>
+    <div class="result-actions">
+      <button id="speakAgainBtn" class="action-btn action-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        Speak Again
+      </button>
+      <button id="newReadingBtn" class="action-btn action-secondary">New Reading</button>
+    </div>
+    <p class="result-hint">Hold the button again to translate a new sound</p>
+  </section>
+
+  <!-- PANEL: ERROR -->
+  <section id="panelError" class="panel" style="display:none">
+    <div id="errorCard" class="error-card">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#cc4a4a" stroke-width="2" stroke-linecap="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <p id="errorMsg" class="error-msg"></p>
+      <button id="retryBtn" class="action-btn action-secondary" style="margin-top:4px">Try Again</button>
+    </div>
+  </section>
+
+</main>
+
+CSS FOR MAIN CONTAINER AND PANELS:
+.main-container {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 80px 24px 48px; width: 100%;
+}
+.panel {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 24px; width: 100%; max-width: 560px; text-align: center;
+}
+.state-hint {
+  font-size: 13px; color: var(--text-dim); letter-spacing: 0.01em;
+  margin-bottom: -4px;
+}
+
+CSS FOR RECORD BUTTON:
+.record-btn {
+  width: 190px; height: 190px; border-radius: 50%;
+  border: 2px solid #4a3f8a;
+  background: radial-gradient(circle at 38% 38%, #2d2060 0%, #1a1240 100%);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  animation: idlePulse 2.5s ease-in-out infinite;
+  transition: transform 0.12s ease, background 0.3s ease, border-color 0.3s ease;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+  color: var(--text-secondary);
+}
+.record-btn:active { transform: scale(0.95); }
+.record-btn.recording {
+  border-color: #cc4a4a;
+  background: radial-gradient(circle at 38% 38%, #5c1f1f 0%, #3d1010 100%);
+  animation: recordPulse 1s ease-in-out infinite;
+  color: #cc8080;
+}
+.btn-inner {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; pointer-events: none;
+}
+.btn-label {
+  font-size: 12px; color: inherit; letter-spacing: 0.03em;
+  transition: color 0.3s;
+}
+
+CSS FOR VISUALISER:
+.viz-container {
+  display: flex; align-items: flex-end; gap: 5px; height: 52px;
+  padding: 0 4px; margin-top: -8px;
+  opacity: 0; transition: opacity 0.3s;
+}
+.viz-container.active { opacity: 1; }
+.viz-bar {
+  width: 7px; min-height: 4px; border-radius: 3px 3px 0 0;
+  background: var(--purple-bright); opacity: 0.75;
+  transform-origin: bottom; transition: height 0.04s ease;
+}
+#bar0 { animation: barIdle 1.4s ease-in-out infinite 0s; }
+#bar1 { animation: barIdle 1.4s ease-in-out infinite 0.1s; }
+#bar2 { animation: barIdle 1.4s ease-in-out infinite 0.2s; }
+#bar3 { animation: barIdle 1.4s ease-in-out infinite 0.15s; }
+#bar4 { animation: barIdle 1.4s ease-in-out infinite 0.05s; }
+.viz-bar.live { animation: none; } /* remove idle bounce when live data drives it */
+
+.recording-timer {
+  font-size: 12px; color: var(--coral); font-family: 'DM Mono', monospace;
+  letter-spacing: 0.06em; min-height: 18px;
+}
+
+CSS FOR PROCESSING PANEL:
+.spinner {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid var(--bg-card);
+  border-top-color: var(--purple-bright);
+  animation: spin 0.9s linear infinite;
+}
+.processing-label {
+  font-size: 15px; color: var(--text-secondary); font-weight: 300; letter-spacing: 0.02em;
+}
+.metrics-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+  border-radius: 10px; padding: 10px 16px;
+}
+.metrics-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.metric-item {
+  font-size: 11px; color: var(--text-muted);
+  font-family: 'DM Mono', monospace; white-space: nowrap;
+}
+
+CSS FOR RESULT PANEL:
+.sentence-wrap { position: relative; padding-bottom: 14px; }
+.sentence-text {
+  font-size: 26px; font-weight: 300; color: var(--text-primary);
+  line-height: 1.65; letter-spacing: -0.015em;
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sentence-line {
+  height: 1px; margin-top: 14px;
+  background: linear-gradient(90deg, transparent 0%, var(--purple-mid) 50%, transparent 100%);
+  opacity: 0.45;
+}
+.speaking-indicator {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text-dim); margin-top: -8px;
+}
+.speaking-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--purple-bright);
+  animation: speakingPulse 1.2s ease-in-out infinite;
+}
+.result-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.action-btn {
+  height: 42px; border-radius: 10px; font-size: 13px; font-weight: 400;
+  font-family: 'DM Sans', sans-serif; cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 22px; transition: all 0.2s; letter-spacing: 0.01em;
+  outline: none;
+}
+.action-primary {
+  background: var(--bg-card); color: var(--text-secondary);
+  border-color: var(--border-mid);
+}
+.action-primary:hover { background: var(--bg-card-hover); border-color: var(--purple-bright); color: var(--text-primary); }
+.action-secondary { background: transparent; color: var(--text-dim); border-color: var(--border-subtle); }
+.action-secondary:hover { background: var(--bg-secondary); color: var(--text-muted); }
+.action-btn:focus-visible { box-shadow: 0 0 0 3px rgba(127,119,221,0.35); }
+.result-hint { font-size: 12px; color: var(--text-dim); margin-top: -8px; }
+
+CSS FOR ERROR PANEL:
+.error-card {
+  background: var(--error-bg); border: 1px solid var(--error-border);
+  border-radius: 14px; padding: 22px 26px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  max-width: 380px; text-align: center;
+}
+.error-msg { font-size: 14px; color: var(--error-text); line-height: 1.65; }
+
+════════════════════════════════════════════════
+SECTION 8 — MOBILE CSS (implement completely)
+════════════════════════════════════════════════
+
+@media (max-width: 480px) {
+  .api-label { display: none; }
+  .api-input { width: 150px; font-size: 11px; }
+  .record-btn { width: 160px; height: 160px; }
+  .sentence-text { font-size: 20px; }
+  .result-actions { flex-direction: column; width: 100%; max-width: 280px; }
+  .action-btn { width: 100%; justify-content: center; }
+  .metrics-row { gap: 8px; }
+  .metric-item { font-size: 10px; }
+}
+@media (max-width: 360px) {
+  .record-btn { width: 140px; height: 140px; }
+  .sentence-text { font-size: 18px; }
+  .api-input { width: 120px; }
+}
+
+════════════════════════════════════════════════
+SECTION 9 — JAVASCRIPT: ALL VARIABLE DECLARATIONS
+════════════════════════════════════════════════
+
+Place all at the very top of the <script> tag:
+
+// ─── DOM REFERENCES ───────────────────────────────────
+const apiKeyInput       = document.getElementById('apiKeyInput');
+const recordBtn         = document.getElementById('recordBtn');
+const btnLabel          = document.getElementById('btnLabel');
+const btnIcon           = document.getElementById('btnIcon');
+const vizContainer      = document.getElementById('vizContainer');
+const recordingTimer    = document.getElementById('recordingTimer');
+const panelIdle         = document.getElementById('panelIdle');
+const panelProcessing   = document.getElementById('panelProcessing');
+const panelResult       = document.getElementById('panelResult');
+const panelError        = document.getElementById('panelError');
+const sentenceText      = document.getElementById('sentenceText');
+const speakingIndicator = document.getElementById('speakingIndicator');
+const speakAgainBtn     = document.getElementById('speakAgainBtn');
+const newReadingBtn     = document.getElementById('newReadingBtn');
+const retryBtn          = document.getElementById('retryBtn');
+const errorMsg          = document.getElementById('errorMsg');
+const errorCard         = document.getElementById('errorCard');
+const metricVolume      = document.getElementById('metricVolume');
+const metricVar         = document.getElementById('metricVar');
+const metricFreq        = document.getElementById('metricFreq');
+const metricSilence     = document.getElementById('metricSilence');
+const metricSpikes      = document.getElementById('metricSpikes');
+const bars              = [0,1,2,3,4].map(i => document.getElementById('bar' + i));
+
+// ─── AUDIO STATE ──────────────────────────────────────
+let audioStream   = null;
+let audioContext  = null;
+let analyserNode  = null;
+let sourceNode    = null;
+let mediaRecorder = null;
+let timeDomainArr = null;
+let frequencyArr  = null;
+
+// ─── RECORDING DATA ───────────────────────────────────
+let isRecording       = false;
+let rafId             = null;
+let timerInterval     = null;
+let autoStopTimeout   = null;
+let recordingStart    = 0;
+let volumeSamples     = [];
+let frequencySamples  = [];
+
+// ─── APP STATE ────────────────────────────────────────
+let appState       = 'idle'; // 'idle' | 'recording' | 'processing' | 'result' | 'error'
+let currentSentence = '';
+let isSpeaking     = false;
+
+// ─── CONSTANTS ────────────────────────────────────────
+const MAX_RECORD_MS    = 4500;
+const SAMPLE_MAX       = 600;
+const SILENCE_THRESH   = 12;
+const API_TIMEOUT_MS   = 18000;
+
+════════════════════════════════════════════════
+SECTION 10 — JAVASCRIPT: ALL FUNCTIONS FULLY IMPLEMENTED
+════════════════════════════════════════════════
+
+Implement ALL of these functions completely. Not one may be a stub.
+
+──────────────────────────────────────────────
+FUNCTION 1: setState(state)
+──────────────────────────────────────────────
+function setState(state) {
+  appState = state;
+  // Hide all panels
+  panelIdle.style.display       = 'none';
+  panelProcessing.style.display = 'none';
+  panelResult.style.display     = 'none';
+  panelError.style.display      = 'none';
+
+  switch (state) {
+    case 'idle':
+    case 'recording':
+      panelIdle.style.display = 'flex';
+      break;
+    case 'processing':
+      panelProcessing.style.display = 'flex';
+      break;
+    case 'result':
+      panelResult.style.display = 'flex';
+      break;
+    case 'error':
+      panelError.style.display = 'flex';
+      break;
+  }
+}
+
+──────────────────────────────────────────────
+FUNCTION 2: async initAudio()
+──────────────────────────────────────────────
+Initialises microphone and Web Audio API. Call once on first record press.
+async function initAudio() {
+  if (audioContext) return; // already initialised, reuse
+  audioStream  = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioContext.state === 'suspended') await audioContext.resume();
+  analyserNode = audioContext.createAnalyser();
+  analyserNode.fftSize = 2048;
+  analyserNode.smoothingTimeConstant = 0.85;
+  sourceNode = audioContext.createMediaStreamSource(audioStream);
+  sourceNode.connect(analyserNode);
+  // DO NOT connect to destination — prevents feedback
+  timeDomainArr = new Uint8Array(analyserNode.frequencyBinCount);
+  frequencyArr  = new Uint8Array(analyserNode.frequencyBinCount);
+}
+
+──────────────────────────────────────────────
+FUNCTION 3: async startRecording()
+──────────────────────────────────────────────
+async function startRecording() {
+  try {
+    await initAudio();
+  } catch (err) {
+    const msg = err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'
+      ? 'Microphone access was denied. Please click the lock icon in your browser address bar, allow the microphone, then refresh the page.'
+      : 'Could not access your microphone: ' + err.message;
+    showError(msg);
+    return;
+  }
+
+  isRecording   = true;
+  volumeSamples = [];
+  frequencySamples = [];
+  recordingStart = Date.now();
+
+  // Update button appearance
+  recordBtn.classList.add('recording');
+  recordBtn.setAttribute('aria-label', 'Recording. Release to stop and translate.');
+  btnLabel.textContent = 'Listening...';
+
+  // Show visualiser
+  vizContainer.classList.add('active');
+  bars.forEach(b => b.classList.add('live'));
+
+  // Show timer
+  recordingTimer.textContent = '0.0s';
+
+  setState('recording');
+
+  // Timer interval
+  timerInterval = setInterval(() => {
+    const elapsed = ((Date.now() - recordingStart) / 1000).toFixed(1);
+    recordingTimer.textContent = elapsed + 's';
+  }, 100);
+
+  // Auto-stop after max duration
+  autoStopTimeout = setTimeout(stopRecording, MAX_RECORD_MS);
+
+  // Start MediaRecorder (we need it to keep the stream active)
+  if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+    mediaRecorder = new MediaRecorder(audioStream);
+    mediaRecorder.start();
+  }
+
+  // Start analysis loop
+  rafId = requestAnimationFrame(collectAudioData);
+}
+
+──────────────────────────────────────────────
+FUNCTION 4: collectAudioData()
+──────────────────────────────────────────────
+function collectAudioData() {
+  if (!isRecording) return;
+
+  analyserNode.getByteTimeDomainData(timeDomainArr);
+  analyserNode.getByteFrequencyData(frequencyArr);
+
+  // RMS volume
+  let sum = 0;
+  for (let i = 0; i < timeDomainArr.length; i++) {
+    const d = timeDomainArr[i] - 128;
+    sum += d * d;
+  }
+  const rms = Math.sqrt(sum / timeDomainArr.length);
+  volumeSamples.push(rms);
+  if (volumeSamples.length > SAMPLE_MAX) volumeSamples.shift();
+
+  // Dominant frequency
+  let maxIdx = 0, maxVal = 0;
+  for (let i = 0; i < frequencyArr.length; i++) {
+    if (frequencyArr[i] > maxVal) { maxVal = frequencyArr[i]; maxIdx = i; }
+  }
+  const domFreq = maxIdx * (audioContext.sampleRate / analyserNode.fftSize);
+  frequencySamples.push(domFreq);
+  if (frequencySamples.length > SAMPLE_MAX) frequencySamples.shift();
+
+  // Update visualiser bars from 5 frequency bands
+  const segSize = Math.floor(frequencyArr.length / 5);
+  for (let b = 0; b < 5; b++) {
+    let total = 0;
+    const start = b * segSize;
+    for (let i = start; i < start + segSize; i++) total += frequencyArr[i];
+    const avg = total / segSize;
+    const h = Math.max(4, Math.min(50, (avg / 255) * 54));
+    bars[b].style.height = h + 'px';
+    bars[b].style.opacity = String(0.35 + (avg / 255) * 0.65);
+  }
+
+  rafId = requestAnimationFrame(collectAudioData);
+}
+
+──────────────────────────────────────────────
+FUNCTION 5: stopRecording()
+──────────────────────────────────────────────
+function stopRecording() {
+  if (!isRecording) return; // guard against double calls
+
+  isRecording = false;
+
+  cancelAnimationFrame(rafId); rafId = null;
+  clearInterval(timerInterval); timerInterval = null;
+  clearTimeout(autoStopTimeout); autoStopTimeout = null;
+
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+
+  // Reset button
+  recordBtn.classList.remove('recording');
+  recordBtn.setAttribute('aria-label', 'Hold to record your voice. Release to translate.');
+  btnLabel.textContent = 'Hold to Speak';
+
+  // Hide visualiser
+  vizContainer.classList.remove('active');
+  bars.forEach(b => {
+    b.classList.remove('live');
+    b.style.height = '4px';
+    b.style.opacity = '0.75';
+  });
+  recordingTimer.textContent = '';
+
+  // Need minimum samples
+  if (volumeSamples.length < 8) {
+    showError('No sound was detected. Please hold the button and make any sound — crying, humming, or any noise.');
+    return;
+  }
+
+  const metrics = analyseAudio(volumeSamples, frequencySamples);
+  updateMetricsDisplay(metrics);
+  setState('processing');
+  processAndSpeak(metrics); // intentionally not awaited — async background
+}
+
+──────────────────────────────────────────────
+FUNCTION 6: analyseAudio(volumeSamples, freqSamples)
+──────────────────────────────────────────────
+function analyseAudio(vols, freqs) {
+  const avgVolume = vols.reduce((a, b) => a + b, 0) / vols.length;
+  const peakVolume = Math.max(...vols);
+
+  // Standard deviation (emotional variability)
+  const variance = vols.reduce((acc, v) => acc + Math.pow(v - avgVolume, 2), 0) / vols.length;
+  const volumeVariability = Math.sqrt(variance);
+
+  // Silence ratio
+  const silentCount = vols.filter(v => v < SILENCE_THRESH).length;
+  const silenceRatio = (silentCount / vols.length) * 100;
+
+  // Frequency analysis — filter out sub-bass noise and ultrasonic artefacts
+  const validFreqs = freqs.filter(f => f > 80 && f < 8000);
+  const avgFrequency = validFreqs.length > 0
+    ? validFreqs.reduce((a, b) => a + b, 0) / validFreqs.length
+    : 350;
+  const freqSpread = validFreqs.length > 1
+    ? Math.max(...validFreqs) - Math.min(...validFreqs)
+    : 0;
+
+  // Intensity spikes — sudden jumps above 1.4x average
+  let spikeCount = 0;
+  for (let i = 1; i < vols.length; i++) {
+    if (vols[i] > avgVolume * 1.4 && vols[i - 1] <= avgVolume * 1.4) spikeCount++;
+  }
+
+  const durationSec = vols.length / 60; // approx 60fps
+
+  return { avgVolume, peakVolume, volumeVariability, silenceRatio, avgFrequency, freqSpread, spikeCount, durationSec };
+}
+
+──────────────────────────────────────────────
+FUNCTION 7: updateMetricsDisplay(metrics)
+──────────────────────────────────────────────
+function updateMetricsDisplay(m) {
+  metricVolume.textContent  = 'Vol: '     + m.avgVolume.toFixed(1);
+  metricVar.textContent     = 'Var: '     + m.volumeVariability.toFixed(1);
+  metricFreq.textContent    = 'Freq: '    + m.avgFrequency.toFixed(0) + 'Hz';
+  metricSilence.textContent = 'Silence: ' + m.silenceRatio.toFixed(0) + '%';
+  metricSpikes.textContent  = 'Spikes: '  + m.spikeCount;
+}
+
+──────────────────────────────────────────────
+FUNCTION 8: async processAndSpeak(metrics)
+──────────────────────────────────────────────
+async function processAndSpeak(metrics) {
+  try {
+    const sentence = await getEmotionalTranslation(metrics);
+    currentSentence = sentence;
+    setState('result');
+
+    // Set text and re-trigger animation
+    sentenceText.textContent = sentence;
+    sentenceText.style.animation = 'none';
+    requestAnimationFrame(() => {
+      sentenceText.style.animation = 'fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both';
+    });
+
+    await speakSentence(sentence);
+  } catch (err) {
+    console.error('processAndSpeak error:', err);
+    showError(err.message || 'Something went wrong. Please try again.');
+  }
+}
+
+──────────────────────────────────────────────
+FUNCTION 9: async getEmotionalTranslation(metrics)
+──────────────────────────────────────────────
+async function getEmotionalTranslation(metrics) {
+  const key = apiKeyInput.value.trim();
+  if (!key) throw new Error('Please enter your Anthropic API key in the field at the top of the page.');
+  if (!key.startsWith('sk-ant-')) throw new Error('That does not look like a valid Anthropic API key. It should start with sk-ant-');
+
+  const userMessage =
+`Acoustic analysis of vocal expression from a non-verbal person:
+
+• Average volume intensity: ${metrics.avgVolume.toFixed(2)} / 128
+  (0–10 = barely audible or withdrawn | 10–30 = quiet | 30–60 = moderate | 60+ = intense or distressed)
+
+• Peak volume spike: ${metrics.peakVolume.toFixed(2)} / 128
+  (High peak relative to average = sudden burst of pain, urgency, or strong emotion)
+
+• Emotional variability (std deviation): ${metrics.volumeVariability.toFixed(2)}
+  (Below 5 = flat or shutdown | 5–15 = mild | 15–30 = distressed | 30+ = highly erratic or overwhelmed)
+
+• Silence ratio: ${metrics.silenceRatio.toFixed(1)}%
+  (Above 60% = withdrawal or shutdown | 30–60% = hesitant | Below 30% = expressive or urgent)
+
+• Dominant frequency: ${metrics.avgFrequency.toFixed(0)} Hz
+  (Below 200Hz = deep distress, crying, pain
+   200–400Hz = anxious, scared, upset
+   400–800Hz = trying to communicate, mild frustration
+   800–1500Hz = alert, excited, urgent
+   Above 1500Hz = highly agitated, sensory overload)
+
+• Frequency spread: ${metrics.freqSpread.toFixed(0)} Hz
+  (Wide = complex or mixed emotion | Narrow = single clear emotion state)
+
+• Intensity spikes: ${metrics.spikeCount} detected
+  (More spikes = more fragmented, distressed, or urgent)
+
+• Recording duration: ${metrics.durationSec.toFixed(1)} seconds
+
+Interpret ALL of these signals together holistically and generate the emotional translation sentence now.`;
+
+  const controller = new AbortController();
+  const timeoutId  = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+
+  let response;
+  try {
+    response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type':      'application/json',
+        'anthropic-version': '2023-06-01',
+        'x-api-key':         key
+      },
+      body: JSON.stringify({
+        model:      'claude-sonnet-4-20250514',
+        max_tokens: 120,
+        system:
+`You are a compassionate emotional translator for people who cannot speak verbally — including those with autism, severe anxiety, PTSD, selective mutism, stroke, and cerebral palsy. You receive acoustic analysis data from their vocal sounds and must give them a voice.
+
+OUTPUT RULES — follow every single one:
+- Output ONLY the sentence. Nothing else. No prefix. No quotes. No explanation. No punctuation beyond the sentence itself.
+- Always start with the word "I"
+- Maximum 20 words
+- Warm, human, dignified — never clinical, never robotic
+- Never use technical words: acoustic, frequency, amplitude, decibel, data, signal, analysis
+- Never say "I cannot determine" or "I'm not sure" — always make a confident, compassionate interpretation
+- The sentence must feel like something the person genuinely feels and would want to say out loud
+- Consider all metrics together — do not fixate on one signal
+
+Excellent examples of output:
+I am completely overwhelmed right now and I really need everything around me to stop.
+I am scared and I need someone I trust to stay close to me.
+I am in a lot of pain right now and I need help immediately.
+I feel frustrated because I cannot explain what is happening inside me.
+I am happy and I want you to know that I feel safe right now.
+I am very anxious and I need some quiet space to breathe and calm down.
+I feel shut down inside and I just need to be left alone gently for now.
+I am excited and I want to share something with you.`,
+        messages: [{ role: 'user', content: userMessage }]
+      })
+    });
+  } catch (fetchErr) {
+    clearTimeout(timeoutId);
+    if (fetchErr.name === 'AbortError') throw new Error('The request timed out. Please check your internet connection and try again.');
+    throw new Error('Network error. Please check your internet connection and try again.');
+  }
+
+  clearTimeout(timeoutId);
+
+  if (!response.ok) {
+    let errBody;
+    try { errBody = await response.json(); } catch { errBody = {}; }
+    const detail = errBody?.error?.message || '';
+    if (response.status === 401) throw new Error('Invalid API key. Please double-check your key and try again.');
+    if (response.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
+    if (response.status >= 500) throw new Error('Anthropic server error. Please try again in a moment.');
+    throw new Error(detail || 'API error ' + response.status + '. Please try again.');
+  }
+
+  const data = await response.json();
+  const sentence = data?.content?.[0]?.text?.trim();
+  if (!sentence) throw new Error('Received an empty response from AI. Please try again.');
+  return sentence;
+}
+
+──────────────────────────────────────────────
+FUNCTION 10: async speakSentence(text)
+──────────────────────────────────────────────
+async function speakSentence(text) {
+  if (!('speechSynthesis' in window)) {
+    console.warn('SpeechSynthesis not supported in this browser.');
+    return; // text is already displayed — do not crash
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance    = new SpeechSynthesisUtterance(text);
+  utterance.rate     = 0.87;
+  utterance.pitch    = 1.0;
+  utterance.volume   = 1.0;
+
+  const pickVoice = (voices) => {
+    return voices.find(v => ['Samantha','Karen','Moira','Victoria','Fiona','Allison','Ava','Susan'].some(n => v.name.includes(n)))
+      || voices.find(v => v.lang === 'en-GB')
+      || voices.find(v => v.lang === 'en-US')
+      || voices.find(v => v.lang.startsWith('en'))
+      || voices[0] || null;
+  };
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const v = pickVoice(voices);
+    if (v) utterance.voice = v;
+  } else {
+    await new Promise(resolve => {
+      window.speechSynthesis.onvoiceschanged = () => {
+        const v = pickVoice(window.speechSynthesis.getVoices());
+        if (v) utterance.voice = v;
+        window.speechSynthesis.onvoiceschanged = null;
+        resolve();
+      };
+      setTimeout(resolve, 1000); // fallback if event never fires
+    });
+  }
+
+  utterance.onstart = () => {
+    isSpeaking = true;
+    speakingIndicator.style.display = 'flex';
+  };
+  utterance.onend = () => {
+    isSpeaking = false;
+    speakingIndicator.style.display = 'none';
+  };
+  utterance.onerror = (e) => {
+    isSpeaking = false;
+    speakingIndicator.style.display = 'none';
+    console.error('SpeechSynthesis error:', e.error);
+  };
+
+  window.speechSynthesis.speak(utterance);
+
+  // iOS workaround: resume AudioContext if suspended
+  if (audioContext && audioContext.state === 'suspended') {
+    audioContext.resume().catch(console.error);
+  }
+}
+
+──────────────────────────────────────────────
+FUNCTION 11: showError(message)
+──────────────────────────────────────────────
+function showError(message) {
+  errorMsg.textContent = message;
+  setState('error');
+  // Trigger shake animation
+  errorCard.style.animation = 'none';
+  requestAnimationFrame(() => {
+    errorCard.style.animation = 'errorShake 0.5s ease-in-out';
+  });
+}
+
+──────────────────────────────────────────────
+FUNCTION 12: resetToIdle()
+──────────────────────────────────────────────
+function resetToIdle() {
+  window.speechSynthesis.cancel();
+  isSpeaking = false;
+  speakingIndicator.style.display = 'none';
+  volumeSamples    = [];
+  frequencySamples = [];
+  currentSentence  = '';
+  sentenceText.textContent = '';
+  setState('idle');
+}
+
+──────────────────────────────────────────────
+FUNCTION 13: handleRecordStart(e)
+──────────────────────────────────────────────
+function handleRecordStart(e) {
+  e.preventDefault();
+  if (appState === 'recording' || appState === 'processing') return;
+
+  const key = apiKeyInput.value.trim();
+  if (!key) {
+    apiKeyInput.classList.add('error');
+    apiKeyInput.focus();
+    setTimeout(() => apiKeyInput.classList.remove('error'), 2500);
+    return;
+  }
+  startRecording();
+}
+
+──────────────────────────────────────────────
+FUNCTION 14: handleRecordStop(e)
+──────────────────────────────────────────────
+function handleRecordStop(e) {
+  e.preventDefault();
+  if (!isRecording) return;
+  stopRecording();
+}
+
+════════════════════════════════════════════════
+SECTION 11 — ALL EVENT LISTENERS
+════════════════════════════════════════════════
+
+// Record button — all input methods
+recordBtn.addEventListener('mousedown',   handleRecordStart);
+recordBtn.addEventListener('mouseup',     handleRecordStop);
+recordBtn.addEventListener('mouseleave',  (e) => { if (isRecording) handleRecordStop(e); });
+recordBtn.addEventListener('touchstart',  handleRecordStart, { passive: false });
+recordBtn.addEventListener('touchend',    handleRecordStop,  { passive: false });
+recordBtn.addEventListener('touchcancel', handleRecordStop,  { passive: false });
+
+// Result panel actions
+speakAgainBtn.addEventListener('click', () => {
+  if (currentSentence) speakSentence(currentSentence);
+});
+newReadingBtn.addEventListener('click', resetToIdle);
+retryBtn.addEventListener('click', resetToIdle);
+
+// API key input — clear error style on type
+apiKeyInput.addEventListener('input', () => {
+  apiKeyInput.classList.remove('error');
+  apiKeyInput.style.borderColor = '';
+});
+
+// Tab visibility — pause/resume TTS
+document.addEventListener('visibilitychange', () => {
+  if (!('speechSynthesis' in window)) return;
+  if (document.hidden && isSpeaking) {
+    window.speechSynthesis.pause();
+  } else if (!document.hidden && isSpeaking) {
+    window.speechSynthesis.resume();
+  }
+});
+
+// Cleanup on page unload
+window.addEventListener('beforeunload', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (audioStream) audioStream.getTracks().forEach(t => t.stop());
+  if (audioContext && audioContext.state !== 'closed') audioContext.close().catch(() => {});
+});
+
+════════════════════════════════════════════════
+SECTION 12 — INITIALISATION
+════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  setState('idle');
+
+  // Pre-warm voice list (browsers load async — doing this early avoids TTS delay)
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices(); // populate internal cache
+    };
+  }
+});
+
+════════════════════════════════════════════════
+SECTION 13 — FINAL ACCEPTANCE CHECKLIST
+════════════════════════════════════════════════
+
+Before writing a single character of output, verify mentally:
+
+① Page loads → idle panel visible → button pulsing purple ✓
+② No API key → press button → input shakes red, no crash ✓
+③ Wrong API key format → press button → input shakes, no crash ✓
+④ Valid key → hold button → mic activates, 5 bars animate with REAL audio data ✓
+⑤ Release button → spinner appears + all 5 metrics populated immediately ✓
+⑥ 2–3 seconds → sentence fades up → spoken out loud automatically ✓
+⑦ "Speak Again" clicked → same sentence spoken again ✓
+⑧ "New Reading" clicked → clean reset to idle, no audio glitches, no memory leak ✓
+⑨ Hold button again → records and translates again seamlessly ✓
+⑩ Hold for 4.5 seconds without releasing → auto-stops and translates ✓
+⑪ Deny mic permission → friendly descriptive error card shown, no crash ✓
+⑫ Network offline → 18 second timeout → clear timeout message, no crash ✓
+⑬ Invalid API key (401) → clear "invalid key" message, no crash ✓
+⑭ Rate limited (429) → "wait a moment" message, no crash ✓
+⑮ Hold button with no sound made → "No sound detected" error ✓
+⑯ Works on mobile Chrome — all touch events fire correctly ✓
+⑰ Tab hidden during speech → TTS pauses. Tab visible again → TTS resumes ✓
+⑱ All 8 animations running smoothly without jank ✓
+⑲ Zero console errors during normal usage ✓
+⑳ All 14 functions fully implemented — not one is a stub or placeholder ✓
+
+════════════════════════════════════════════════
+FINAL INSTRUCTION
+════════════════════════════════════════════════
+
+Now write the complete, fully working HTML file.
+
+Start with <!DOCTYPE html>
+End with </html>
+
+Write NOTHING before <!DOCTYPE html> — no explanation, no preamble, no "here is the code".
+Write NOTHING after </html> — no notes, no "let me know if you need changes".
+
+Every function must be fully implemented with real working logic.
+Every style must be fully written.
+Every animation must have its complete @keyframes.
+The file must work perfectly the first time it is opened in Chrome with a valid Anthropic API key.
+
+Begin now.

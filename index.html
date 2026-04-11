@@ -1,0 +1,3691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Voice Mirror — AI that gives a voice to those who have none. Turn vocal sounds into dignified spoken sentences for non-verbal individuals.">
+  <title>Voice Mirror — Give Sound a Voice</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #060610;
+      color: #ede9ff;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: rgba(139, 127, 245, 0.3);
+    }
+
+    :root {
+      --p1: #8B7FF5;
+      --p2: #5E55CC;
+      --p3: #2d2060;
+      --p4: #150f40;
+      --bg0: #060610;
+      --bg1: #0c0c1e;
+      --bg2: #11112a;
+      --bg3: #171730;
+      --t1: #ede9ff;
+      --t2: #a89fe8;
+      --t3: #6a6490;
+      --t4: #3a3658;
+      --bd1: rgba(139, 127, 245, 0.1);
+      --bd2: rgba(139, 127, 245, 0.22);
+      --bd3: rgba(139, 127, 245, 0.45);
+      --coral: #e05252;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+
+    /* ══════════════════════════════════
+       SHARED
+    ══════════════════════════════════ */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .glow-text {
+      background: linear-gradient(135deg, #fff 0%, var(--p1) 60%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ══════════════════════════════════
+       PERSISTENT NAV
+    ══════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      background: rgba(6, 6, 16, 0.8);
+      backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid var(--bd1);
+      transition: border-color 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--p2), var(--p1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(139, 127, 245, 0.35);
+    }
+
+    .nav-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-name em {
+      font-style: normal;
+      color: var(--p1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .nav-ghost {
+      color: var(--t3);
+      border: 1px solid var(--bd1);
+    }
+
+    .nav-ghost:hover {
+      color: var(--t2);
+      border-color: var(--bd2);
+      background: var(--bg2);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--p2), var(--p1));
+      color: #fff;
+      box-shadow: 0 2px 16px rgba(94, 85, 204, 0.35);
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 4px 24px rgba(94, 85, 204, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .settings-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--bd1);
+      color: var(--t3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .settings-btn:hover {
+      border-color: var(--bd2);
+      color: var(--t2);
+      background: var(--bg2);
+    }
+
+    .settings-btn.active {
+      border-color: var(--p1);
+      color: var(--p1);
+      background: rgba(139, 127, 245, 0.08);
+    }
+
+    /* ══════════════════════════════════
+       SETTINGS MODAL
+    ══════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--bd2);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+      animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      color: var(--t3);
+      padding: 4px;
+      transition: color 0.2s;
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      color: var(--t2);
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--t3);
+      margin-bottom: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 44px;
+      background: var(--bg1);
+      border: 1px solid var(--bd1);
+      border-radius: 10px;
+      color: var(--t1);
+      font-size: 13px;
+      font-family: 'DM Mono', monospace;
+      padding: 0 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .field-input:focus {
+      border-color: var(--bd3);
+      box-shadow: 0 0 0 3px rgba(139, 127, 245, 0.12);
+    }
+
+    .field-input.shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .field-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--t3);
+      line-height: 1.6;
+    }
+
+    .field-hint a {
+      color: var(--p1);
+    }
+
+    .field-hint a:hover {
+      text-decoration: underline;
+    }
+
+    .api-status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .api-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--t4);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .api-dot.ok {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+    }
+
+    .api-status-text {
+      font-size: 12px;
+      color: var(--t3);
+    }
+
+    .modal-save-btn {
+      margin-top: 22px;
+      width: 100%;
+      height: 44px;
+      background: linear-gradient(135deg, var(--p2), var(--p1));
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      transition: all 0.2s;
+      box-shadow: 0 2px 16px rgba(94, 85, 204, 0.3);
+    }
+
+    .modal-save-btn:hover {
+      box-shadow: 0 4px 24px rgba(94, 85, 204, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* ══════════════════════════════════
+       LANDING PAGE
+    ══════════════════════════════════ */
+    #viewLanding {
+      min-height: 100vh;
+    }
+
+    /* BG ORBS */
+    .lp-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c) 0%, transparent 70%);
+    }
+
+    .orb-a {
+      --c: rgba(94, 85, 204, 0.2);
+      width: 800px;
+      height: 800px;
+      top: -300px;
+      left: -200px;
+      animation: orbf1 30s ease-in-out infinite;
+    }
+
+    .orb-b {
+      --c: rgba(139, 127, 245, 0.1);
+      width: 600px;
+      height: 600px;
+      bottom: -200px;
+      right: -100px;
+      animation: orbf2 38s ease-in-out infinite;
+    }
+
+    .orb-c {
+      --c: rgba(78, 205, 196, 0.06);
+      width: 400px;
+      height: 400px;
+      top: 50%;
+      left: 55%;
+      animation: orbf3 25s ease-in-out infinite;
+    }
+
+    @keyframes orbf1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      50% {
+        transform: translate(60px, -80px)
+      }
+    }
+
+    @keyframes orbf2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      50% {
+        transform: translate(-60px, 50px)
+      }
+    }
+
+    @keyframes orbf3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      60% {
+        transform: translate(40px, -50px)
+      }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 160px 36px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 127, 245, 0.08);
+      border: 1px solid var(--bd2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p1);
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
+      animation: fadeInUp 0.8s both;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--p1);
+      margin-bottom: 20px;
+      animation: fadeInUp 0.8s 0.05s both;
+    }
+
+    .hero-h1 {
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 28px;
+      animation: fadeInUp 0.8s 0.1s both;
+      max-width: 820px;
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 300;
+      color: var(--t2);
+      line-height: 1.75;
+      max-width: 640px;
+      margin-bottom: 52px;
+      animation: fadeInUp 0.8s 0.2s both;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.8s 0.3s both;
+    }
+
+    .btn-primary {
+      height: 54px;
+      padding: 0 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--p2), var(--p1));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 32px rgba(94, 85, 204, 0.45);
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(94, 85, 204, 0.6);
+    }
+
+    .btn-secondary {
+      height: 54px;
+      padding: 0 28px;
+      border-radius: 14px;
+      border: 1px solid var(--bd2);
+      color: var(--t2);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg2);
+      border-color: var(--bd3);
+      color: var(--t1);
+    }
+
+    /* HERO VISUAL — waveform demo */
+    .hero-visual {
+      position: relative;
+      margin-top: 80px;
+      width: 100%;
+      max-width: 720px;
+      animation: fadeInUp 0.9s 0.4s both;
+    }
+
+    .hero-card {
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 24px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--p1), transparent);
+      opacity: 0.4;
+    }
+
+    .demo-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--t4);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--bd1);
+    }
+
+    .demo-wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 60px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .demo-bar {
+      width: 5px;
+      border-radius: 3px;
+      background: linear-gradient(to top, var(--p2), var(--p1));
+    }
+
+    .demo-arrow {
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--t4);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .demo-sentence {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 300;
+      color: var(--t1);
+      line-height: 1.65;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-emotion-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(224, 82, 82, 0.1);
+      border: 1px solid rgba(224, 82, 82, 0.2);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e08888;
+      margin-bottom: 14px;
+    }
+
+    .demo-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e08888;
+    }
+
+    /* PROBLEM SECTION */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 36px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--p1);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-align: center;
+      margin-bottom: 22px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-lead {
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 300;
+      color: var(--t2);
+      line-height: 1.8;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 72px;
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 80px;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--bd2);
+      transform: translateY(-3px);
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-desc {
+      font-size: 14px;
+      color: var(--t3);
+      line-height: 1.6;
+    }
+
+    /* WHO IT HELPS */
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .who-card {
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 16px;
+      padding: 24px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .who-card:hover {
+      border-color: var(--bd2);
+    }
+
+    .who-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(139, 127, 245, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .who-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .who-desc {
+      font-size: 13px;
+      color: var(--t3);
+      line-height: 1.65;
+    }
+
+    /* HOW IT WORKS */
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+      margin-bottom: 0;
+    }
+
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 14px);
+      right: calc(16.66% + 14px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--bd2), var(--bd2) 40%, transparent 50%, var(--bd2) 60%, var(--bd2));
+      z-index: 0;
+    }
+
+    .how-step {
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--bd2);
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 22px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--t3);
+      line-height: 1.7;
+    }
+
+    /* QUOTE */
+    .quote-section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 36px;
+      text-align: center;
+    }
+
+    .quote-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 24px;
+      padding: 56px 52px;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-size: 100px;
+      line-height: 0.8;
+      color: var(--p2);
+      opacity: 0.4;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 20px;
+      left: 32px;
+    }
+
+    .quote-text {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--t1);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-source {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--t3);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      position: relative;
+      z-index: 1;
+      padding: 120px 36px;
+      text-align: center;
+    }
+
+    .cta-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(94, 85, 204, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta p {
+      font-size: 18px;
+      color: var(--t2);
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* FOOTER */
+    .lp-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--bd1);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--t3);
+    }
+
+    .footer-logo em {
+      color: var(--p1);
+      font-style: normal;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--t4);
+    }
+
+    /* ══════════════════════════════════
+       APP VIEW
+    ══════════════════════════════════ */
+    #viewApp {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c) 0%, transparent 70%);
+    }
+
+    .app-orb-a {
+      --c: rgba(94, 85, 204, 0.15);
+      width: 700px;
+      height: 700px;
+      top: -200px;
+      left: -200px;
+      animation: orbf1 28s ease-in-out infinite;
+    }
+
+    .app-orb-b {
+      --c: rgba(139, 127, 245, 0.08);
+      width: 500px;
+      height: 500px;
+      bottom: -150px;
+      right: -100px;
+      animation: orbf2 36s ease-in-out infinite;
+    }
+
+    /* PANELS */
+    .panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* IDLE PANEL */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(139, 127, 245, 0.07);
+      border: 1px solid var(--bd2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--p1);
+    }
+
+    .chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--p1);
+      animation: ping 2s ease-in-out infinite;
+    }
+
+    @keyframes ping {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.4)
+      }
+    }
+
+    .record-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(139, 127, 245, 0.15);
+      animation: ringOut 3s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .r1 {
+      width: 240px;
+      height: 240px;
+      animation-delay: 0s;
+    }
+
+    .r2 {
+      width: 295px;
+      height: 295px;
+      animation-delay: 0.9s;
+    }
+
+    .r3 {
+      width: 350px;
+      height: 350px;
+      animation-delay: 1.8s;
+    }
+
+    @keyframes ringOut {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.6
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0
+      }
+    }
+
+    .record-btn {
+      position: relative;
+      z-index: 2;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(139, 127, 245, 0.3);
+      background: radial-gradient(circle at 33% 33%, #22196a 0%, #0f0c36 55%, #060613 100%);
+      color: var(--t2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: idlePulse 3s ease-in-out infinite;
+      transition: transform 0.15s, border-color 0.3s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 0 80px rgba(139, 127, 245, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .record-btn:hover {
+      border-color: rgba(139, 127, 245, 0.5);
+    }
+
+    .record-btn:active {
+      transform: scale(0.95);
+    }
+
+    .record-btn.recording {
+      border-color: rgba(224, 82, 82, 0.5);
+      background: radial-gradient(circle at 33% 33%, #5c1717 0%, #200a0a 55%, #080206 100%);
+      animation: recPulse 0.9s ease-in-out infinite;
+      color: #e08080;
+    }
+
+    .btn-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      pointer-events: none;
+    }
+
+    .btn-icon-bg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(139, 127, 245, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .record-btn.recording .btn-icon-bg {
+      background: rgba(224, 82, 82, 0.1);
+    }
+
+    .btn-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @keyframes idlePulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(139, 127, 245, 0.35), 0 0 60px rgba(139, 127, 245, 0.06);
+      }
+
+      50% {
+        box-shadow: 0 0 0 24px rgba(139, 127, 245, 0), 0 0 80px rgba(139, 127, 245, 0.15);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(139, 127, 245, 0.35), 0 0 60px rgba(139, 127, 245, 0.06);
+      }
+    }
+
+    @keyframes recPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(224, 82, 82, 0.45), 0 0 60px rgba(224, 82, 82, 0.08);
+      }
+
+      50% {
+        box-shadow: 0 0 0 28px rgba(224, 82, 82, 0), 0 0 80px rgba(224, 82, 82, 0.2);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(224, 82, 82, 0.45), 0 0 60px rgba(224, 82, 82, 0.08);
+      }
+    }
+
+    /* VIZ */
+    .viz {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 50px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .viz.live {
+      opacity: 1;
+    }
+
+    .vzb {
+      width: 5px;
+      border-radius: 3px;
+      min-height: 4px;
+      background: linear-gradient(to top, var(--p2), var(--p1));
+      transition: height 0.05s;
+    }
+
+    .vzb:not(.active) {
+      animation: vizIdle 1.6s ease-in-out infinite;
+    }
+
+    @keyframes vizIdle {
+
+      0%,
+      100% {
+        height: 4px
+      }
+
+      50% {
+        height: 12px
+      }
+    }
+
+    #vb0 {
+      animation-delay: 0s
+    }
+
+    #vb1 {
+      animation-delay: 0.12s
+    }
+
+    #vb2 {
+      animation-delay: 0.24s
+    }
+
+    #vb3 {
+      animation-delay: 0.18s
+    }
+
+    #vb4 {
+      animation-delay: 0.06s
+    }
+
+    #vb5 {
+      animation-delay: 0.32s
+    }
+
+    #vb6 {
+      animation-delay: 0.09s
+    }
+
+    .rec-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--t3);
+      font-family: 'DM Mono', monospace;
+      min-height: 20px;
+    }
+
+    .rec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      opacity: 0;
+      animation: ping 1s ease-in-out infinite;
+    }
+
+    .rec-dot.on {
+      opacity: 1;
+    }
+
+    .hint-text {
+      font-size: 15px;
+      color: var(--t3);
+      line-height: 1.7;
+      max-width: 360px;
+    }
+
+    /* PROCESSING PANEL */
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--bg3);
+      border-top-color: var(--p1);
+      border-right-color: rgba(139, 127, 245, 0.3);
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .proc-label {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--t2);
+    }
+
+    .proc-sub {
+      font-size: 13px;
+      color: var(--t4);
+      margin-top: -14px;
+    }
+
+    .metrics-box {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .mbox-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--t4);
+      margin-bottom: 12px;
+    }
+
+    .mbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mpill {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      background: var(--bg1);
+      border: 1px solid var(--bd1);
+      border-radius: 6px;
+      padding: 4px 9px;
+      color: var(--t3);
+    }
+
+    .mpill b {
+      color: var(--t2);
+      font-weight: 400;
+    }
+
+    /* RESULT PANEL */
+    .result-box {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--bd1);
+      border-radius: 22px;
+      padding: 32px 32px 24px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--p1) 50%, transparent);
+      opacity: 0.35;
+    }
+
+    .emo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 7px;
+      padding: 4px 11px;
+      margin-bottom: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .emo-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .emo-distress {
+      background: rgba(224, 82, 82, 0.1);
+      color: #e09090;
+    }
+
+    .emo-distress .emo-dot {
+      background: #e09090;
+    }
+
+    .emo-anxious {
+      background: rgba(251, 191, 36, 0.1);
+      color: #fcd068;
+    }
+
+    .emo-anxious .emo-dot {
+      background: #fcd068;
+    }
+
+    .emo-calm {
+      background: rgba(52, 211, 153, 0.1);
+      color: #34d399;
+    }
+
+    .emo-calm .emo-dot {
+      background: #34d399;
+    }
+
+    .emo-happy {
+      background: rgba(52, 211, 153, 0.1);
+      color: #6ee7b7;
+    }
+
+    .emo-happy .emo-dot {
+      background: #6ee7b7;
+    }
+
+    .emo-urgent {
+      background: rgba(224, 82, 82, 0.15);
+      color: #ff9090;
+    }
+
+    .emo-urgent .emo-dot {
+      background: #ff9090;
+    }
+
+    .emo-default {
+      background: rgba(139, 127, 245, 0.1);
+      color: var(--p1);
+    }
+
+    .emo-default .emo-dot {
+      background: var(--p1);
+    }
+
+    .result-sentence {
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 300;
+      color: var(--t1);
+      line-height: 1.7;
+      letter-spacing: -0.015em;
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .result-divider {
+      height: 1px;
+      background: var(--bd1);
+      margin: 20px 0;
+    }
+
+    .result-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .speak-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--p1);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .speak-row.on {
+      opacity: 1;
+    }
+
+    .speak-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .spkb {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--p1);
+    }
+
+    .spkb:nth-child(1) {
+      animation: spkA 0.9s ease-in-out infinite 0s
+    }
+
+    .spkb:nth-child(2) {
+      animation: spkA 0.9s ease-in-out infinite 0.15s
+    }
+
+    .spkb:nth-child(3) {
+      animation: spkA 0.9s ease-in-out infinite 0.3s
+    }
+
+    .spkb:nth-child(4) {
+      animation: spkA 0.9s ease-in-out infinite 0.15s
+    }
+
+    @keyframes spkA {
+
+      0%,
+      100% {
+        height: 3px
+      }
+
+      50% {
+        height: 13px
+      }
+    }
+
+    .icon-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--bd1);
+      color: var(--t3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg3);
+      border-color: var(--bd2);
+      color: var(--t2);
+    }
+
+    .icon-btn.success {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .abtn {
+      height: 46px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .abtn-primary {
+      background: linear-gradient(135deg, rgba(94, 85, 204, 0.6), rgba(139, 127, 245, 0.5));
+      color: var(--t1);
+      border: 1px solid var(--bd2);
+      box-shadow: 0 2px 20px rgba(94, 85, 204, 0.2);
+    }
+
+    .abtn-primary:hover {
+      box-shadow: 0 4px 28px rgba(94, 85, 204, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .abtn-ghost {
+      background: transparent;
+      color: var(--t3);
+      border: 1px solid var(--bd1);
+    }
+
+    .abtn-ghost:hover {
+      background: var(--bg2);
+      color: var(--t2);
+      border-color: var(--bd2);
+    }
+
+    .abtn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(139, 127, 245, 0.3);
+    }
+
+    .result-rhint {
+      font-size: 12px;
+      color: var(--t4);
+    }
+
+    /* ERROR PANEL */
+    .error-box {
+      max-width: 420px;
+      background: #100808;
+      border: 1px solid #3d1818;
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .err-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(224, 82, 82, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .err-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffaaaa;
+    }
+
+    .err-msg {
+      font-size: 13px;
+      color: #cc8888;
+      line-height: 1.7;
+    }
+
+    .err-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* HISTORY DRAWER */
+    .history-drawer {
+      position: fixed;
+      right: -340px;
+      top: 62px;
+      bottom: 0;
+      width: 320px;
+      z-index: 150;
+      background: var(--bg1);
+      border-left: 1px solid var(--bd1);
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-drawer.open {
+      right: 0;
+    }
+
+    .drawer-head {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--bd1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--t2);
+    }
+
+    .drawer-clear {
+      font-size: 11px;
+      color: var(--t4);
+      transition: color 0.2s;
+    }
+
+    .drawer-clear:hover {
+      color: var(--coral);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .drawer-body::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: var(--bd1);
+      border-radius: 2px;
+    }
+
+    .drawer-empty {
+      padding: 48px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--t4);
+      line-height: 1.8;
+    }
+
+    .h-item {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .h-item:hover {
+      background: var(--bg2);
+      border-color: var(--bd1);
+    }
+
+    .h-emo {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--p1);
+      margin-bottom: 5px;
+    }
+
+    .h-text {
+      font-size: 13px;
+      color: var(--t2);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .h-time {
+      font-size: 10px;
+      color: var(--t4);
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* FOOTER BAR */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 42px;
+      background: rgba(6, 6, 16, 0.92);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--bd1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .fstat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--t4);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .fstat span {
+      color: var(--t3);
+    }
+
+    .fdot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--bd1);
+    }
+
+    .fbrand {
+      font-size: 11px;
+      color: var(--t4);
+    }
+
+    .fbrand strong {
+      color: var(--t3);
+      font-weight: 500;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      20% {
+        transform: translateX(-8px)
+      }
+
+      40% {
+        transform: translateX(8px)
+      }
+
+      60% {
+        transform: translateX(-5px)
+      }
+
+      80% {
+        transform: translateX(5px)
+      }
+    }
+
+    @keyframes cardShake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      20% {
+        transform: translateX(-10px)
+      }
+
+      40% {
+        transform: translateX(10px)
+      }
+
+      60% {
+        transform: translateX(-6px)
+      }
+
+      80% {
+        transform: translateX(6px)
+      }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 120px 20px 80px;
+      }
+
+      .section {
+        padding: 72px 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .who-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .how-steps {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .how-steps::before {
+        display: none;
+      }
+
+      .quote-wrap {
+        padding: 36px 28px;
+      }
+
+      .final-cta {
+        padding: 80px 20px;
+      }
+
+      .lp-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .result-box {
+        padding: 24px 18px 18px;
+      }
+
+      .action-row {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .abtn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .history-drawer {
+        width: 280px;
+      }
+
+      .nav-right .nav-ghost:not(.settings-btn) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-h1 {
+        font-size: 38px;
+      }
+
+      .record-btn {
+        width: 180px;
+        height: 180px;
+      }
+
+      .r1 {
+        width: 210px;
+        height: 210px
+      }
+
+      .r2 {
+        width: 255px;
+        height: 255px
+      }
+
+      .r3 {
+        width: 300px;
+        height: 300px
+      }
+    }
+
+    /* ═══ CAMERA ═══ */
+    .cam-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--bd1);
+      color: var(--t4);
+      transition: all 0.2s;
+    }
+
+    .cam-toggle:hover {
+      border-color: var(--bd2);
+      color: var(--t3);
+      background: var(--bg2);
+    }
+
+    .cam-toggle.cam-on {
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.07);
+    }
+
+    .cam-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* PiP camera preview */
+    .cam-pip {
+      position: fixed;
+      bottom: 54px;
+      right: 20px;
+      width: 130px;
+      height: 98px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--bd2);
+      background: var(--bg1);
+      z-index: 120;
+      display: none;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.3s;
+    }
+
+    .cam-pip.visible {
+      display: block;
+    }
+
+    .cam-pip video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      /* mirror */
+    }
+
+    .cam-pip-label {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+    }
+
+    .cam-pip-rec {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: none;
+      animation: ping 1s ease-in-out infinite;
+    }
+
+    .cam-pip-rec.on {
+      display: block;
+    }
+
+    /* Vision badge on result */
+    .vision-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 6px;
+      padding: 3px 9px;
+      margin-left: 8px;
+    }
+
+    .vision-badge svg {
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ PERSISTENT NAV ═══ -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo">
+      <div class="nav-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="8" y1="23" x2="16" y2="23" />
+        </svg>
+      </div>
+      <span class="nav-name">Voice <em>Mirror</em></span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-pill nav-ghost" id="navAboutBtn" style="display:none" onclick="showLanding()">About</button>
+      <button class="nav-pill nav-ghost" id="navHistoryBtn" style="display:none" onclick="toggleHistory()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        History <span id="hBadge"
+          style="background:var(--p2);color:#fff;font-size:10px;padding:1px 6px;border-radius:6px;display:none"></span>
+      </button>
+      <button class="settings-btn" id="settingsBtn" onclick="openSettings()" aria-label="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+      <button class="nav-pill nav-cta" id="navTryBtn" onclick="showApp()">
+        Try the Demo
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">API Settings</span>
+        <button class="modal-close" onclick="closeSettings()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="field-label">Google Gemini API Key</div>
+      <input type="password" id="apiKeyInput" class="field-input" placeholder="AIzaSy..." autocomplete="off"
+        spellcheck="false" aria-label="Gemini API Key" />
+      <div class="api-status-row">
+        <div class="api-dot" id="apiDot"></div>
+        <span class="api-status-text" id="apiStatusText">No key entered</span>
+      </div>
+      <p class="field-hint">
+        Get a <strong>free</strong> API key at <a href="https://aistudio.google.com" target="_blank"
+          rel="noopener">aistudio.google.com</a> — no credit card needed. Your key is stored only in this browser
+        session and never sent anywhere except Google's API.
+      </p>
+      <button class="modal-save-btn" onclick="saveSettings()">Save & Start Using</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       VIEW: LANDING PAGE
+  ════════════════════════════════════════════ -->
+  <div id="viewLanding" class="view active">
+
+    <div class="lp-orbs">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Built for Humans Who Communicate Differently
+      </div>
+
+      <h1 class="hero-h1">
+        Every Sound<br>
+        <span class="glow-text">Deserves a Voice</span>
+      </h1>
+
+      <p class="hero-sub">
+        Voice Mirror listens to the cries, hums, and sounds of non-verbal individuals —
+        and translates them into calm, dignified spoken sentences using AI.
+      </p>
+
+      <div class="hero-cta-row">
+        <button class="btn-primary" onclick="showApp()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          </svg>
+          Try the Demo
+        </button>
+        <a href="#how-it-works" class="btn-secondary">
+          See How It Works
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Visual demo card -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="demo-label">Live translation example</div>
+
+          <div class="demo-wave">
+            <!-- Animated waveform bars representing a cry -->
+            <div class="demo-bar" style="height:12px;animation:demoBar 1.4s ease-in-out infinite 0s"></div>
+            <div class="demo-bar" style="height:30px;animation:demoBar 1.4s ease-in-out infinite 0.08s"></div>
+            <div class="demo-bar" style="height:45px;animation:demoBar 1.4s ease-in-out infinite 0.16s"></div>
+            <div class="demo-bar" style="height:52px;animation:demoBar 1.4s ease-in-out infinite 0.06s"></div>
+            <div class="demo-bar" style="height:58px;animation:demoBar 1.4s ease-in-out infinite 0.22s"></div>
+            <div class="demo-bar" style="height:40px;animation:demoBar 1.4s ease-in-out infinite 0.12s"></div>
+            <div class="demo-bar" style="height:55px;animation:demoBar 1.4s ease-in-out infinite 0.28s"></div>
+            <div class="demo-bar" style="height:48px;animation:demoBar 1.4s ease-in-out infinite 0.04s"></div>
+            <div class="demo-bar" style="height:38px;animation:demoBar 1.4s ease-in-out infinite 0.18s"></div>
+            <div class="demo-bar" style="height:22px;animation:demoBar 1.4s ease-in-out infinite 0.1s"></div>
+            <div class="demo-bar" style="height:8px;animation:demoBar 1.4s ease-in-out infinite 0s"></div>
+          </div>
+
+          <div class="demo-arrow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" style="color:var(--bd2)">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+            <span>AI translates to</span>
+          </div>
+
+          <div class="demo-emotion-tag">
+            <span class="demo-tag-dot"></span>
+            Distressed
+          </div>
+          <p class="demo-sentence" id="demoSentence">"I am in a lot of pain right now and I need help immediately."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / MISSION -->
+    <div class="section reveal" id="mission">
+      <div class="section-eyebrow">The Problem</div>
+      <h2 class="section-h2">Some emotions have no words.<br><span class="glow-text">Until now.</span></h2>
+      <p class="section-lead">
+        Over 1.5 million people in the US alone are non-verbal. They feel pain, joy, fear, and love — but cannot express
+        it in words. Their caregivers are left guessing. Voice Mirror closes that gap.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number glow-text">1.5M+</div>
+          <div class="stat-desc">non-verbal individuals in the US who cannot express emotion in words</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--amber)">3s</div>
+          <div class="stat-desc">average time from sound to spoken translation — real-time emotional clarity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--green)">Free</div>
+          <div class="stat-desc">to use with a free Google Gemini key — no cost barrier for families and caregivers
+          </div>
+        </div>
+      </div>
+
+      <div class="who-grid">
+        <div class="who-card">
+          <div class="who-icon">🕊️</div>
+          <div>
+            <div class="who-name">Autism Spectrum</div>
+            <div class="who-desc">Non-verbal autistic individuals who communicate through sounds and vocal expressions
+            </div>
+          </div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">🧠</div>
+          <div>
+            <div class="who-name">Stroke Survivors</div>
+            <div class="who-desc">Patients who lost speech but retain full emotional capacity and internal experience
+            </div>
+          </div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">💙</div>
+          <div>
+            <div class="who-name">Cerebral Palsy</div>
+            <div class="who-desc">Individuals with motor speech disorders who use sound to communicate urgency and need
+            </div>
+          </div>
+        </div>
+        <div class="who-card">
+          <div class="who-icon">🌿</div>
+          <div>
+            <div class="who-name">Selective Mutism & PTSD</div>
+            <div class="who-desc">Those who freeze vocally under stress and cannot form words even when they want to
+              speak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section reveal" id="how-it-works">
+      <div class="section-eyebrow">How It Works</div>
+      <h2 class="section-h2">Three steps.<br>Instant understanding.</h2>
+      <p class="section-lead">No training data needed. No special hardware. Just a microphone and a browser.</p>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-circle">🎙️</div>
+          <div class="step-title">Sound is captured</div>
+          <p class="step-desc">Hold the button while the person makes any sound — crying, humming, grunting. The Web
+            Audio API captures real-time acoustic data: volume, frequency, spikes, silence ratio.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-circle">🧠</div>
+          <div class="step-title">Emotion is analysed</div>
+          <p class="step-desc">Seven acoustic metrics are extracted in milliseconds and sent to Google Gemini AI with a
+            carefully crafted compassionate prompt that interprets emotional state holistically.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-circle">🗣️</div>
+          <div class="step-title">Words are spoken</div>
+          <p class="step-desc">A warm, first-person sentence is generated — "I am scared and need you close" — and
+            spoken aloud using text-to-speech so everyone in the room can hear it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUOTE / IMPACT -->
+    <div class="quote-section reveal">
+      <div class="quote-wrap">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">
+          This is not a demo app. This is a tool that changes what it means to be understood. For families who have
+          spent years trying to decode the sounds of someone they love — Voice Mirror is the first time they hear those
+          sounds say something back.
+        </p>
+        <p class="quote-source">— Voice Mirror · Built for inclusivity, accessibility, and human dignity</p>
+      </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="final-cta">
+      <div class="cta-glow"></div>
+      <h2>Ready to <span class="glow-text">listen differently?</span></h2>
+      <p>No account. No installation. Just open and speak.</p>
+      <div class="hero-cta-row">
+        <button class="btn-primary" onclick="showApp()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          </svg>
+          Open Voice Mirror
+        </button>
+      </div>
+    </div>
+
+    <footer class="lp-footer">
+      <div class="footer-logo">Voice <em>Mirror</em></div>
+      <div class="footer-copy">Built with Google Gemini AI · Open in Chrome</div>
+    </footer>
+
+  </div><!-- /viewLanding -->
+
+  <!-- ═══════════════════════════════════════════
+       VIEW: APP
+  ════════════════════════════════════════════ -->
+  <div id="viewApp" class="view">
+
+    <div class="app-orbs">
+      <div class="app-orb app-orb-a"></div>
+      <div class="app-orb app-orb-b"></div>
+    </div>
+
+    <!-- HISTORY DRAWER -->
+    <div class="history-drawer" id="historyDrawer">
+      <div class="drawer-head">
+        <span class="drawer-title">Translation History</span>
+        <button class="drawer-clear" onclick="clearHistory()">Clear all</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <div class="drawer-empty">No translations yet.<br>Hold the button to begin.</div>
+      </div>
+    </div>
+
+    <main class="app-main">
+
+      <!-- IDLE / RECORDING PANEL -->
+      <div class="panel active" id="pIdle">
+        <div class="chip">
+          <span class="chip-dot"></span>
+          Voice Mirror · AI Emotional Translator
+        </div>
+
+        <div class="record-wrap">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <button id="recordBtn" class="record-btn" aria-label="Hold to record your voice. Release to translate.">
+            <div class="btn-core">
+              <div class="btn-icon-bg">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </div>
+              <span class="btn-lbl" id="btnLbl">Hold to Speak</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="viz" id="viz">
+          <div class="vzb" id="vb0"></div>
+          <div class="vzb" id="vb1"></div>
+          <div class="vzb" id="vb2"></div>
+          <div class="vzb" id="vb3"></div>
+          <div class="vzb" id="vb4"></div>
+          <div class="vzb" id="vb5"></div>
+          <div class="vzb" id="vb6"></div>
+        </div>
+
+        <div class="rec-row">
+          <div class="rec-dot" id="recDot"></div>
+          <span id="recTimer"></span>
+          <span id="recLbl"></span>
+        </div>
+
+        <!-- Camera toggle -->
+        <button class="cam-toggle" id="camToggle" onclick="toggleCamera()"
+          title="Enable camera for facial expression analysis">
+          <svg class="cam-dot" width="5" height="5" viewBox="0 0 5 5"></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M23 7l-7 5 7 5V7z" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+          </svg>
+          <span id="camToggleLbl">Enable Camera</span>
+        </button>
+
+        <p class="hint-text">
+          Make any sound — a cry, hum, grunt, or noise.<br>
+          Voice Mirror will translate it into words.
+        </p>
+      </div>
+
+      <!-- PROCESSING PANEL -->
+      <div class="panel" id="pProc">
+        <div class="spinner"></div>
+        <p class="proc-label">Translating emotion...</p>
+        <p class="proc-sub" id="procSub">Sending audio to Gemini to listen</p>
+        <div class="metrics-box">
+          <div class="mbox-title">Acoustic snapshot</div>
+          <div class="mbox-row">
+            <div class="mpill">Vol <b id="mVol">—</b></div>
+            <div class="mpill">Var <b id="mVar">—</b></div>
+            <div class="mpill">Freq <b id="mFreq">—</b></div>
+            <div class="mpill">Silence <b id="mSil">—</b></div>
+            <div class="mpill">Spikes <b id="mSpk">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div class="panel" id="pResult">
+        <div class="result-box">
+          <div class="emo-badge emo-default" id="emoBadge">
+            <span class="emo-dot"></span>
+            <span id="emoTxt">Detected</span>
+          </div>
+          <p id="resultSentence" class="result-sentence" aria-live="polite" aria-atomic="true"></p>
+          <div class="result-divider"></div>
+          <div class="result-foot">
+            <div class="speak-row" id="speakRow">
+              <div class="speak-bars">
+                <div class="spkb"></div>
+                <div class="spkb"></div>
+                <div class="spkb"></div>
+                <div class="spkb"></div>
+              </div>
+              <span>Speaking now</span>
+            </div>
+            <div class="icon-btns">
+              <button class="icon-btn" id="copyBtn" aria-label="Copy" title="Copy to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="shareBtn" aria-label="Share" title="Share">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="speakAgainBtn" class="abtn abtn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            Speak Again
+          </button>
+          <button id="newBtn" class="abtn abtn-ghost">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 .49-3.96" />
+            </svg>
+            New Reading
+          </button>
+        </div>
+        <p class="result-rhint">Hold the button again to translate another sound</p>
+      </div>
+
+      <!-- ERROR PANEL -->
+      <div class="panel" id="pError">
+        <div class="error-box" id="errBox">
+          <div class="err-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e05252" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <p class="err-title">Something went wrong</p>
+          <p id="errMsg" class="err-msg"></p>
+          <div class="err-btns">
+            <button class="abtn abtn-primary" id="errRetryBtn">Try Again</button>
+            <button class="abtn abtn-ghost" id="errBackBtn">Go Back</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="app-footer">
+      <div class="fstat">Translations <span id="fCount">0</span></div>
+      <div class="fdot"></div>
+      <div class="fstat">Session <span id="fSession">0 min</span></div>
+      <div class="fdot"></div>
+      <div class="fbrand">Powered by <strong>Gemini AI</strong></div>
+    </footer>
+
+  </div><!-- /viewApp -->
+
+  <!-- Camera PiP overlay (outside viewApp so it floats) -->
+  <div class="cam-pip" id="camPip">
+    <video id="camVideo" autoplay muted playsinline></video>
+    <div class="cam-pip-rec" id="camPipRec"></div>
+    <div class="cam-pip-label">Camera · Vision On</div>
+  </div>
+  <!-- Hidden canvas for frame capture -->
+  <canvas id="snapCanvas" style="display:none"></canvas>
+
+  <style>
+    @keyframes demoBar {
+
+      0%,
+      100% {
+        transform: scaleY(0.6);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <script>
+    // ══════════════════════════════════════════
+    // VIEW SWITCHING
+    // ══════════════════════════════════════════
+    function showLanding() {
+      document.getElementById('viewLanding').classList.add('active');
+      document.getElementById('viewApp').classList.remove('active');
+      document.getElementById('navTryBtn').style.display = '';
+      document.getElementById('navAboutBtn').style.display = 'none';
+      document.getElementById('navHistoryBtn').style.display = 'none';
+      document.getElementById('historyDrawer').classList.remove('open');
+    }
+
+    function showApp() {
+      document.getElementById('viewLanding').classList.remove('active');
+      document.getElementById('viewApp').classList.add('active');
+      document.getElementById('navTryBtn').style.display = 'none';
+      document.getElementById('navAboutBtn').style.display = '';
+      document.getElementById('navHistoryBtn').style.display = '';
+      // Prompt for API key if not set
+      if (!apiKeyInput.value.trim()) {
+        setTimeout(openSettings, 400);
+      }
+    }
+
+    // ══════════════════════════════════════════
+    // SETTINGS MODAL
+    // ══════════════════════════════════════════
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const apiDot = document.getElementById('apiDot');
+    const apiStatusText = document.getElementById('apiStatusText');
+
+    function openSettings() {
+      settingsModal.classList.add('open');
+      settingsBtn.classList.add('active');
+      setTimeout(() => apiKeyInput.focus(), 100);
+    }
+    function closeSettings() {
+      settingsModal.classList.remove('open');
+      settingsBtn.classList.remove('active');
+    }
+    function saveSettings() {
+      // Persist to localStorage
+      const v = apiKeyInput.value.trim();
+      if (v) {
+        localStorage.setItem('vm_gemini_key', v);
+      } else {
+        localStorage.removeItem('vm_gemini_key');
+      }
+      closeSettings();
+    }
+
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettings();
+    });
+
+    apiKeyInput.addEventListener('input', () => {
+      const v = apiKeyInput.value.trim();
+      const ok = v.startsWith('AIza') && v.length > 20;
+      apiDot.classList.toggle('ok', ok);
+      apiStatusText.textContent = ok ? 'Key looks valid ✓' : v ? 'Invalid format — should start with AIza...' : 'No key entered';
+      // Auto-save to localStorage and reset rate limit cooldown for new key
+      if (ok) {
+        localStorage.setItem('vm_gemini_key', v);
+        rateLimitUntil = 0; // Reset cooldown when key changes
+        lastApiCallTime = 0;
+      }
+    });
+
+    // Load saved key on startup
+    (function loadSavedKey() {
+      const saved = localStorage.getItem('vm_gemini_key');
+      if (saved) {
+        apiKeyInput.value = saved;
+        const ok = saved.startsWith('AIza') && saved.length > 20;
+        apiDot.classList.toggle('ok', ok);
+        apiStatusText.textContent = ok ? 'Key loaded from saved settings ✓' : 'Saved key found';
+      }
+    })();
+
+    // ══════════════════════════════════════════
+    // HISTORY
+    // ══════════════════════════════════════════
+    let historyItems = [];
+    const historyDrawer = document.getElementById('historyDrawer');
+    const drawerBody = document.getElementById('drawerBody');
+    const hBadge = document.getElementById('hBadge');
+
+    function toggleHistory() {
+      historyDrawer.classList.toggle('open');
+    }
+
+    function clearHistory() {
+      historyItems = [];
+      renderHistory();
+    }
+
+    function addHistory(sentence, emoLabel) {
+      historyItems.unshift({ sentence, emoLabel, time: new Date() });
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const count = historyItems.length;
+      hBadge.textContent = count;
+      hBadge.style.display = count > 0 ? 'inline' : 'none';
+
+      if (count === 0) {
+        drawerBody.innerHTML = '<div class="drawer-empty">No translations yet.<br>Hold the button to begin.</div>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      historyItems.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'h-item';
+        const emo = document.createElement('div'); emo.className = 'h-emo'; emo.textContent = item.emoLabel;
+        const txt = document.createElement('div'); txt.className = 'h-text'; txt.textContent = item.sentence;
+        const t = document.createElement('div'); t.className = 'h-time'; t.textContent = item.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        el.append(emo, txt, t);
+        el.addEventListener('click', () => speakSentence(item.sentence));
+        frag.appendChild(el);
+      });
+      drawerBody.innerHTML = '';
+      drawerBody.appendChild(frag);
+    }
+
+    // ══════════════════════════════════════════
+    // APP STATE
+    // ══════════════════════════════════════════
+    const pIdle = document.getElementById('pIdle');
+    const pProc = document.getElementById('pProc');
+    const pResult = document.getElementById('pResult');
+    const pError = document.getElementById('pError');
+
+    let appState = 'idle';
+
+    function setPanel(name) {
+      appState = name;
+      [pIdle, pProc, pResult, pError].forEach(p => p.classList.remove('active'));
+      ({ idle: pIdle, recording: pIdle, processing: pProc, result: pResult, error: pError }[name] || pIdle).classList.add('active');
+    }
+
+    // ══════════════════════════════════════════
+    // AUDIO ENGINE
+    // ══════════════════════════════════════════
+    const recordBtn = document.getElementById('recordBtn');
+    const btnLbl = document.getElementById('btnLbl');
+    const viz = document.getElementById('viz');
+    const recDot = document.getElementById('recDot');
+    const recTimer = document.getElementById('recTimer');
+    const recLbl = document.getElementById('recLbl');
+    const vBars = [0, 1, 2, 3, 4, 5, 6].map(i => document.getElementById('vb' + i));
+
+    let audioStream = null, audioCtx = null, analyser = null, src = null,
+      mediaRec = null, tdArr = null, fqArr = null;
+    let isRec = false, rafId = null, timerInt = null, autoStop = null;
+    let recStart = 0, volSamples = [], freqSamples = [], audioChunks = [];
+    let currentSentence = '', isSpeaking = false;
+    let isStartingRec = false;
+    let isProcessing = false; // lock: prevent concurrent API calls
+    let txCount = 0, sessionStart = Date.now();
+    let speechTranscript = ''; // captured by Web Speech API during recording
+    let speechRecognizer = null;
+
+    // Convert a Blob to base64 string
+    function blobToB64(blob) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onloadend = () => resolve(fr.result.split(',')[1]);
+        fr.onerror = reject;
+        fr.readAsDataURL(blob);
+      });
+    }
+
+    // ── CAMERA STATE ──
+    let camEnabled = false, camStream = null, lastFrameB64 = null;
+    const camPip = document.getElementById('camPip');
+    const camVideo = document.getElementById('camVideo');
+    const camPipRec = document.getElementById('camPipRec');
+    const camToggle = document.getElementById('camToggle');
+    const camToggleLbl = document.getElementById('camToggleLbl');
+    const snapCanvas = document.getElementById('snapCanvas');
+
+    async function toggleCamera() {
+      if (camEnabled) {
+        // Turn off
+        if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+        camVideo.srcObject = null;
+        camEnabled = false;
+        lastFrameB64 = null;
+        camPip.classList.remove('visible');
+        camToggle.classList.remove('cam-on');
+        camToggleLbl.textContent = 'Enable Camera';
+      } else {
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } }, audio: false });
+          camVideo.srcObject = camStream;
+          camEnabled = true;
+          camPip.classList.add('visible');
+          camToggle.classList.add('cam-on');
+          camToggleLbl.textContent = 'Camera On';
+        } catch (err) {
+          alert('Camera access denied or unavailable. The app will still work — just without facial analysis.');
+        }
+      }
+    }
+
+    function captureFrame() {
+      if (!camEnabled || !camStream) return null;
+      try {
+        const W = 320, H = 240;
+        snapCanvas.width = W; snapCanvas.height = H;
+        const ctx2d = snapCanvas.getContext('2d');
+        ctx2d.save();
+        ctx2d.scale(-1, 1); // mirror to match preview
+        ctx2d.drawImage(camVideo, -W, 0, W, H);
+        ctx2d.restore();
+        // Return base64 JPEG (strip data: prefix)
+        return snapCanvas.toDataURL('image/jpeg', 0.8).replace(/^data:image\/jpeg;base64,/, '');
+      } catch (e) {
+        console.warn('Frame capture failed:', e);
+        return null;
+      }
+    }
+
+    const MAX_REC = 4500;
+    const SMAX = 600;
+    const SIL_TRESH = 12;
+    const API_TO = 22000;
+    const MAX_RETRY = 2;
+    const RETRY_DL = 4000;
+    let rateLimitUntil = 0; // timestamp: don't call API until this time
+    let lastApiCallTime = 0; // timestamp of last successful API call
+    const MIN_CALL_GAP = 5000; // minimum 5 seconds between API calls
+
+    setInterval(() => {
+      const m = Math.floor((Date.now() - sessionStart) / 60000);
+      document.getElementById('fSession').textContent = m < 1 ? '< 1 min' : m + ' min';
+    }, 30000);
+
+    async function initAudio() {
+      if (audioCtx) return;
+      audioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.8;
+      src = audioCtx.createMediaStreamSource(audioStream);
+      src.connect(analyser);
+      tdArr = new Uint8Array(analyser.frequencyBinCount);
+      fqArr = new Uint8Array(analyser.frequencyBinCount);
+    }
+
+    async function startRec() {
+      if (isProcessing || isStartingRec || isRec) return; // block new recording while API call is in-flight
+      isStartingRec = true;
+      try { await initAudio(); }
+      catch (err) {
+        isStartingRec = false;
+        showError(
+          err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'
+            ? 'Microphone access denied. Click the lock icon in your browser address bar, allow microphone, then refresh.'
+            : 'Could not access microphone: ' + err.message
+        );
+        return;
+      }
+      isStartingRec = false;
+
+      isRec = true; volSamples = []; freqSamples = []; audioChunks = []; recStart = Date.now();
+      lastFrameB64 = null;
+      recordBtn.classList.add('recording');
+      recordBtn.setAttribute('aria-label', 'Recording. Release to translate.');
+      btnLbl.textContent = 'Listening...';
+      viz.classList.add('live');
+      vBars.forEach(b => b.classList.add('active'));
+      recDot.classList.add('on');
+      if (camEnabled) camPipRec.classList.add('on');
+      recTimer.textContent = '0.0s'; recLbl.textContent = 'recording';
+      setPanel('recording');
+
+      timerInt = setInterval(() => {
+        recTimer.textContent = ((Date.now() - recStart) / 1000).toFixed(1) + 's';
+      }, 100);
+      autoStop = setTimeout(stopRec, MAX_REC);
+
+      // Fresh MediaRecorder that collects audio chunks for Gemini
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+      mediaRec = new MediaRecorder(audioStream, mimeType ? { mimeType } : {});
+      mediaRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+      mediaRec.start(200); // collect chunk every 200 ms
+
+      // Start Web Speech API to try recognizing any speech/sounds
+      speechTranscript = '';
+      try {
+        var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          speechRecognizer = new SpeechRecognition();
+          speechRecognizer.continuous = true;
+          speechRecognizer.interimResults = true;
+          speechRecognizer.lang = 'en-US';
+          speechRecognizer.onresult = function (event) {
+            var transcript = '';
+            for (var i = 0; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            speechTranscript = transcript.trim();
+          };
+          speechRecognizer.onerror = function () { }; // ignore errors silently
+          speechRecognizer.start();
+        }
+      } catch (e) { /* Speech API not available — fine, we continue without it */ }
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function loop() {
+      if (!isRec) return;
+      analyser.getByteTimeDomainData(tdArr);
+      analyser.getByteFrequencyData(fqArr);
+
+      let s = 0;
+      for (let i = 0; i < tdArr.length; i++) { const d = tdArr[i] - 128; s += d * d; }
+      const rms = Math.sqrt(s / tdArr.length);
+      volSamples.push(rms); if (volSamples.length > SMAX) volSamples.shift();
+
+      let mx = 0, mi = 0;
+      for (let i = 0; i < fqArr.length; i++) { if (fqArr[i] > mx) { mx = fqArr[i]; mi = i; } }
+      // Only track pitch if the maximum frequency bin has meaningful amplitude (filters background noise)
+      if (mx > 25) {
+        freqSamples.push(mi * (audioCtx.sampleRate / analyser.fftSize));
+        if (freqSamples.length > SMAX) freqSamples.shift();
+      }
+
+      const seg = Math.floor(fqArr.length / vBars.length);
+      vBars.forEach((b, idx) => {
+        let t = 0;
+        const start = idx * seg;
+        for (let i = start; i < start + seg; i++) t += fqArr[i];
+        const avg = t / seg;
+        b.style.height = Math.max(4, Math.min(44, (avg / 255) * 48)) + 'px';
+        b.style.opacity = String(0.3 + (avg / 255) * 0.7);
+      });
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function stopRec() {
+      if (!isRec) return;
+      isRec = false;
+      isProcessing = true; // Immediately lock to prevent duplicate calls
+      cancelAnimationFrame(rafId); rafId = null;
+      clearInterval(timerInt); timerInt = null;
+      clearTimeout(autoStop); autoStop = null;
+
+      // Stop speech recognition
+      if (speechRecognizer) {
+        try { speechRecognizer.stop(); } catch (e) { }
+        speechRecognizer = null;
+      }
+
+      // Capture face frame RIGHT at moment of release (most expressive)
+      lastFrameB64 = captureFrame();
+      camPipRec.classList.remove('on');
+
+      recordBtn.classList.remove('recording');
+      recordBtn.setAttribute('aria-label', 'Hold to record your voice. Release to translate.');
+      btnLbl.textContent = 'Hold to Speak';
+      viz.classList.remove('live');
+      vBars.forEach(b => { b.classList.remove('active'); b.style.height = '4px'; b.style.opacity = '0.75'; });
+      recDot.classList.remove('on');
+      recTimer.textContent = ''; recLbl.textContent = '';
+
+      if (volSamples.length < 8) {
+        showError('No sound was detected. Please hold the button and make any sound — a cry, hum, or any noise.');
+        return;
+      }
+
+      const m = analyseAudio(volSamples, freqSamples);
+      updateMetrics(m);
+      setPanel('processing');
+      // Update processing subtitle based on what signals are available
+      document.getElementById('procSub').textContent =
+        camEnabled
+          ? 'Listening to audio · reading face · asking Gemini'
+          : 'Sending audio to Gemini 1.5 Flash to listen';
+
+      const capturedFrame = lastFrameB64;
+
+      // Wait for MediaRecorder to flush all chunks, then encode audio for Gemini
+      if (mediaRec && mediaRec.state !== 'inactive') {
+        mediaRec.onstop = async () => {
+          let audioB64 = null;
+          try {
+            const mimeType = mediaRec.mimeType || 'audio/webm';
+            const blob = new Blob(audioChunks, { type: mimeType });
+            if (blob.size > 0) audioB64 = await blobToB64(blob);
+          } catch (e) { console.warn('Audio encoding failed, falling back to metrics:', e); }
+          processAndSpeak(m, capturedFrame, audioB64);
+        };
+        mediaRec.stop();
+      } else {
+        processAndSpeak(m, capturedFrame, null);
+      }
+    }
+
+    function analyseAudio(vols, freqs) {
+      const avg = vols.reduce((a, b) => a + b, 0) / vols.length;
+      const peak = Math.max(...vols);
+      const variance = vols.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / vols.length;
+      const variability = Math.sqrt(variance);
+      const dynamicSilTresh = Math.max(3, avg * 0.4);
+      const silRatio = (vols.filter(v => v < dynamicSilTresh).length / vols.length) * 100;
+      const valid = freqs.filter(f => f > 80 && f < 8000);
+      const avgFreq = valid.length > 0 ? valid.reduce((a, b) => a + b, 0) / valid.length : 350;
+      const spread = valid.length > 1 ? Math.max(...valid) - Math.min(...valid) : 0;
+      let spikes = 0;
+      const dynamicSpikeFloor = Math.max(4, avg + 1.5);
+      for (let i = 1; i < vols.length; i++) {
+        // Must exceed the average by 40% AND be louder than the dynamic floor
+        if (vols[i] > avg * 1.4 && vols[i] > dynamicSpikeFloor && (vols[i - 1] <= avg * 1.4 || vols[i - 1] <= dynamicSpikeFloor)) spikes++;
+      }
+
+      // Enhanced features for accuracy
+      // Energy envelope: rising, falling, or steady
+      var firstHalf = vols.slice(0, Math.floor(vols.length / 2));
+      var secondHalf = vols.slice(Math.floor(vols.length / 2));
+      var firstAvg = firstHalf.reduce((a, b) => a + b, 0) / (firstHalf.length || 1);
+      var secondAvg = secondHalf.reduce((a, b) => a + b, 0) / (secondHalf.length || 1);
+      var energyTrend = (secondAvg > firstAvg * 1.3 && secondAvg > 8) ? 'rising' : (secondAvg < firstAvg * 0.7 && firstAvg > 8) ? 'falling' : 'steady';
+
+      // Rhythm detection: regular vs irregular spacing of spikes
+      var spikePositions = [];
+      for (var i = 1; i < vols.length; i++) {
+        if (vols[i] > avg * 1.4 && vols[i] > dynamicSpikeFloor && (vols[i - 1] <= avg * 1.4 || vols[i - 1] <= dynamicSpikeFloor)) spikePositions.push(i);
+      }
+      var isRhythmic = false;
+      if (spikePositions.length >= 3) {
+        var gaps = [];
+        for (var j = 1; j < spikePositions.length; j++) gaps.push(spikePositions[j] - spikePositions[j - 1]);
+        var gapAvg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+        var gapVar = gaps.reduce((a, g) => a + Math.pow(g - gapAvg, 2), 0) / gaps.length;
+        isRhythmic = Math.sqrt(gapVar) < gapAvg * 0.4;
+      }
+
+      // Pitch stability
+      var pitchChanges = 0;
+      for (var k = 1; k < valid.length; k++) {
+        if (Math.abs(valid[k] - valid[k - 1]) > 100) pitchChanges++;
+      }
+      var pitchStability = valid.length > 1 ? 1 - (pitchChanges / valid.length) : 0.5;
+
+      return {
+        avg, peak, variability, silRatio, avgFreq, spread, spikes, dur: vols.length / 60,
+        energyTrend, isRhythmic, pitchStability, transcript: speechTranscript
+      };
+    }
+
+    function classifyEmotion(m) {
+      // ── SCORE-BASED CLASSIFIER ──────────────────────────────────────────
+      // Instead of fragile if-else chains, we score each emotion independently
+      // and pick the highest. This prevents calm humming from triggering
+      // distress just because variability nudges past an arbitrary threshold.
+
+      const scores = {
+        Calm: 0,
+        Happy: 0,
+        Engaged: 0,
+        Anxious: 0,
+        Distressed: 0,
+        Overwhelmed: 0,
+        Urgent: 0,
+        Resting: 0
+      };
+
+      // ── VOLUME signals ──────────────────────────────────────────────────
+      // Soft continuous sound → calm / resting. Loud peaks → distress / urgent.
+      if (m.avg < 10 && m.peak < 12 && m.spikes < 4) { scores.Resting += 3; }
+      if (m.avg < 18 && m.peak < 15 && m.spikes < 4) { scores.Calm += 2; }
+      if (m.avg >= 18 && m.avg < 35 && m.spikes < 6) { scores.Engaged += 1; scores.Calm += 1; }
+      
+      // Look at peak for bursts/shouts
+      if (m.peak >= 15 && m.peak < 25) { scores.Anxious += 2; scores.Engaged += 1; }
+      if (m.peak >= 25) { scores.Distressed += 4; scores.Urgent += 3; scores.Overwhelmed += 2; }
+
+      // ── VARIABILITY signals ─────────────────────────────────────────────
+      // A hum naturally has LOW variability. High variability = emotional turbulence.
+      if (m.variability < 6 && m.spikes < 4 && m.peak < 16) { scores.Calm += 3; scores.Resting += 1; }
+      if (m.variability < 10 && m.spikes < 6 && m.peak < 16) { scores.Calm += 1; }
+      if (m.variability >= 8 && m.variability < 15) { scores.Anxious += 1; scores.Engaged += 1; }
+      if (m.variability >= 15 && m.variability < 25) { scores.Anxious += 2; scores.Distressed += 2; }
+      if (m.variability >= 25) { scores.Distressed += 3; scores.Overwhelmed += 3; }
+
+      // ── PITCH / FREQUENCY signals ───────────────────────────────────────
+      // Low pitch humming (100–400 Hz) = calm/content.
+      // High pitch (>900 Hz) = distress, crying, screaming.
+      if (m.avgFreq >= 80 && m.avgFreq < 350) { scores.Calm += 2; scores.Resting += 1; }
+      if (m.avgFreq >= 350 && m.avgFreq < 600) { scores.Engaged += 2; scores.Happy += 1; }
+      if (m.avgFreq >= 600 && m.avgFreq < 900) { scores.Anxious += 2; }
+      if (m.avgFreq >= 900 && m.avgFreq < 1400) { scores.Distressed += 2; scores.Anxious += 1; }
+      if (m.avgFreq >= 1400) { scores.Overwhelmed += 3; scores.Distressed += 2; }
+
+      // ── SPIKES signals ──────────────────────────────────────────────────
+      // Humming produces very few spikes. Sobbing/gasping = many spikes.
+      if (m.spikes <= 1 && m.peak < 16 && m.avgFreq < 450) { scores.Calm += 2; }
+      if (m.spikes <= 3 && m.peak < 16 && m.avgFreq < 450) { scores.Calm += 1; }
+      if (m.spikes >= 4 && m.spikes <= 7) { scores.Anxious += 2; }
+      if (m.spikes >= 8) { scores.Distressed += 4; scores.Urgent += 2; }
+      if (m.spikes >= 12) { scores.Overwhelmed += 4; }
+
+      // ── SILENCE RATIO signals ───────────────────────────────────────────
+      // Long silences are only restful if they aren't interrupted by erratic spikes or loud peaks
+      if (m.silRatio > 70 && m.spikes < 4 && m.peak < 15) { scores.Resting += 5; scores.Calm += 1; }
+      else if (m.silRatio > 70 && (m.spikes >= 4 || m.peak >= 15)) { scores.Anxious += 2; scores.Urgent += 1; scores.Resting -= 5; } // Erratic pauses/shouts
+      if (m.silRatio > 50 && m.spikes < 5) { scores.Resting += 2; }
+      if (m.silRatio < 20) { scores.Engaged += 1; }
+
+      // ── PITCH STABILITY & FREQUENCY SPREAD ──────────────────────────────
+      // Stable pitch (hum, drone) = calm. Unstable pitch = crying/wailing.
+      // Screaming has massive spread, humming is tightly focused.
+      if (m.pitchStability > 0.75 && m.silRatio < 50 && m.spread < 400 && m.avgFreq < 450) { scores.Calm += 2; }
+      if (m.pitchStability > 0.85 && m.silRatio < 50 && m.spread < 400 && m.avgFreq < 450) { scores.Calm += 1; }
+      if (m.pitchStability < 0.4) { scores.Distressed += 2; scores.Anxious += 1; }
+      if (m.pitchStability < 0.25) { scores.Overwhelmed += 3; }
+      if (m.spread > 600) { scores.Anxious += 1; scores.Distressed += 2; }
+      if (m.spread > 1000) { scores.Overwhelmed += 2; scores.Distressed += 2; }
+
+      // ── RHYTHM signals ──────────────────────────────────────────────────
+      // Rhythmic repetitive sound = self-soothing (calm/anxious) not distress peak
+      if (m.isRhythmic && m.avg < 30) { scores.Calm += 1; scores.Anxious += 1; }
+      if (m.isRhythmic && m.avg >= 30) { scores.Anxious += 2; }
+
+      // ── ENERGY TREND signals ────────────────────────────────────────────
+      if (m.energyTrend === 'falling') { scores.Calm += 1; }
+      if (m.energyTrend === 'rising') { scores.Distressed += 1; scores.Anxious += 1; }
+
+      // ── FREQUENCY VETO ──────────────────────────────────────────────────
+      // If the pitch is highly elevated (e.g. > 650Hz), the vocal chords are
+      // under intense tension (crying, whining, screaming). It is physically
+      // impossible to be "Calm" or "Resting" in this state, even if the sound
+      // is continuous and quiet.
+      if (m.avgFreq >= 650) {
+        scores.Calm -= 10;
+        scores.Resting -= 10;
+      }
+      if (m.avgFreq >= 900) {
+        scores.Distressed += 2;
+      }
+
+      // ── PICK WINNER ─────────────────────────────────────────────────────
+      const winner = Object.entries(scores).reduce((a, b) => b[1] > a[1] ? b : a);
+      const label = winner[0];
+
+      const clsMap = {
+        Calm: 'emo-calm',
+        Happy: 'emo-happy',
+        Engaged: 'emo-calm',
+        Anxious: 'emo-anxious',
+        Distressed: 'emo-distress',
+        Overwhelmed: 'emo-distress',
+        Urgent: 'emo-urgent',
+        Resting: 'emo-default'
+      };
+
+      return { label, cls: clsMap[label] || 'emo-default', scores };
+    }
+
+    function updateMetrics(m) {
+      document.getElementById('mVol').textContent = m.avg.toFixed(1);
+      document.getElementById('mVar').textContent = m.variability.toFixed(1);
+      document.getElementById('mFreq').textContent = m.avgFreq.toFixed(0) + 'Hz';
+      document.getElementById('mSil').textContent = m.silRatio.toFixed(0) + '%';
+      document.getElementById('mSpk').textContent = m.spikes;
+    }
+
+    async function processAndSpeak(m, frameB64 = null, audioB64 = null) {
+      isProcessing = true;
+      const emo = classifyEmotion(m);
+      try {
+        const sentence = await callGemini(m, frameB64, audioB64, emo);
+        currentSentence = sentence;
+        recentSentences.push(sentence);
+        if (recentSentences.length > 5) recentSentences.shift();
+
+        const badge = document.getElementById('emoBadge');
+        badge.className = 'emo-badge ' + emo.cls;
+
+        const emoTxtEl = document.getElementById('emoTxt');
+        let badges = emo.label;
+        if (frameB64) badges += ' <span class="vision-badge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vision</span>';
+        emoTxtEl.innerHTML = badges;
+
+        setPanel('result');
+        const rs = document.getElementById('resultSentence');
+        rs.textContent = sentence;
+        rs.style.animation = 'none';
+        requestAnimationFrame(() => { rs.style.animation = 'fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) both'; });
+
+        const histLabel = emo.label + (frameB64 ? ' · Vision' : '');
+        addHistory(sentence, histLabel);
+        txCount++;
+        document.getElementById('fCount').textContent = txCount;
+
+        await speakSentence(sentence);
+      } catch (err) {
+        console.error(err);
+        showError(err.message || 'Something went wrong. Please try again.');
+      } finally {
+        isProcessing = false;
+      }
+    }
+
+    function describeSound(m) {
+      var d = [];
+      // Volume description
+      if (m.avg > 65) d.push('extremely loud intense vocalization');
+      else if (m.avg > 45) d.push('loud forceful vocalization');
+      else if (m.avg > 25) d.push('moderate volume vocalization');
+      else if (m.avg > 12) d.push('quiet subdued vocalization');
+      else d.push('very soft or near-silent sounds');
+      // Pitch description
+      if (m.avgFreq > 1500) d.push('very high pitched screaming range');
+      else if (m.avgFreq > 900) d.push('high pitched crying or whining range');
+      else if (m.avgFreq > 500) d.push('mid pitched humming or moaning range');
+      else if (m.avgFreq > 250) d.push('low pitched groaning range');
+      else d.push('very low pitched deep groan');
+      // Variability
+      if (m.variability > 30) d.push('extremely erratic unstable intensity severe distress');
+      else if (m.variability > 18) d.push('highly irregular intensity agitated');
+      else if (m.variability > 9) d.push('somewhat unsteady intensity mild discomfort');
+      else d.push('steady consistent intensity calm or resigned');
+      // Spikes
+      if (m.spikes > 10) d.push(m.spikes + ' sharp bursts possibly sobbing or gasping');
+      else if (m.spikes > 5) d.push(m.spikes + ' intensity bursts repeated emotional peaks');
+      else if (m.spikes > 2) d.push('a few distinct sound peaks');
+      else d.push('smooth continuous sound no sudden peaks');
+      // Silence
+      if (m.silRatio > 70) d.push('mostly silence deeply restful');
+      else if (m.silRatio > 45) d.push('significant pauses intermittent halting expression');
+      else if (m.silRatio > 20) d.push('some quiet gaps between sounds');
+      else d.push('continuous unbroken vocalizing actively communicating');
+      // Enhanced features
+      if (m.energyTrend) d.push('energy trend: ' + m.energyTrend);
+      if (m.isRhythmic) d.push('rhythmic repetitive pattern like rocking or self-soothing');
+      if (m.pitchStability !== undefined) {
+        if (m.pitchStability > 0.8) d.push('very stable pitch like humming or droning');
+        else if (m.pitchStability < 0.3) d.push('highly unstable pitch like crying or wailing');
+      }
+      d.push('duration ' + m.dur.toFixed(1) + ' seconds');
+      // Speech recognition result
+      if (m.transcript) d.push('SPEECH DETECTED: "' + m.transcript + '"');
+      return d.join('; ');
+    }
+
+    // ── NVIDIA API (primary — no rate limit issues) ──
+    const NVIDIA_API_KEY = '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';
+    const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
+
+    function buildSystemPrompt() {
+      return [
+        'You are Voice Mirror, a compassionate translator who gives voice to non-verbal individuals.',
+        'RULES:',
+        '- Output EXACTLY one complete sentence, nothing else.',
+        '- Always start with "I".',
+        '- Between 8 and 20 words.',
+        '- Use warm, dignified, first-person language.',
+        '- Never be clinical or robotic.',
+        '- Never output quotes around the sentence.',
+        '- Always produce a meaningful, complete sentence.',
+        'EXAMPLES of good output:',
+        'I feel safe and comfortable and I want to stay in this calm moment.',
+        'I am trying to tell you that something is hurting inside me.',
+        'I feel overwhelmed right now and I need someone to sit with me.',
+        'I am frustrated because nobody can understand what I need.',
+        'I am feeling sleepy and I would like to rest now.',
+        'I want you to know that I am here and I am trying my best.'
+      ].join('\n');
+    }
+
+    // Track recent sentences to avoid repetition
+    var recentSentences = [];
+    var toneSeeds = [
+      'The sentence should be about wanting physical comfort like a hug or hand-holding.',
+      'The sentence should be about feeling tired or exhausted.',
+      'The sentence should express wanting to be understood.',
+      'The sentence should be about feeling trapped or stuck.',
+      'The sentence should express gratitude or love toward someone.',
+      'The sentence should be about needing help with something specific.',
+      'The sentence should express frustration at not being able to speak.',
+      'The sentence should be about wanting to go somewhere or do something.',
+      'The sentence should express feeling lonely or wanting company.',
+      'The sentence should be about physical pain or discomfort.',
+      'The sentence should express curiosity or interest in something.',
+      'The sentence should be about wanting food, water, or rest.',
+      'The sentence should express feeling proud or accomplished.',
+      'The sentence should be about missing someone.',
+      'The sentence should express feeling safe and protected.',
+      'The sentence should be about wanting attention or acknowledgment.',
+      'The sentence should express surprise or wonder.',
+      'The sentence should be about feeling anxious or worried.',
+      'The sentence should express determination or resilience.',
+      'The sentence should be about wanting things to slow down or stop.'
+    ];
+    var sentenceStarters = [
+      'I need', 'I want', 'I wish', 'I feel', 'I am', 'I just want',
+      'I am trying', 'I really need', 'I hope', 'I can feel',
+      'I would like', 'I think', 'I know', 'I want you to know'
+    ];
+
+    function buildUserPrompt(m, emo, hasVision) {
+      var soundDesc = describeSound(m);
+      var emoHint = emo ? emo.label : 'Unknown';
+
+      var calmTones = [
+        'The sentence should express feeling peaceful or content.',
+        'The sentence should be about feeling safe and comfortable.',
+        'The sentence should express quiet happiness or gratitude.',
+        'The sentence should be about wanting to stay in this calm moment.',
+        'The sentence should express feeling relaxed and at ease.'
+      ];
+      var distressTones = [
+        'The sentence should be about being in pain and needing help immediately.',
+        'The sentence should express feeling overwhelmed and needing things to stop.',
+        'The sentence should be about feeling scared and needing someone close.',
+        'The sentence should express frustration at not being able to communicate.',
+        'The sentence should be about feeling trapped or unable to cope.'
+      ];
+      var anxiousTones = [
+        'The sentence should be about feeling worried or unsettled.',
+        'The sentence should express needing reassurance from someone trusted.',
+        'The sentence should be about feeling uncertain and wanting guidance.',
+        'The sentence should express mild distress that needs acknowledgment.'
+      ];
+
+      var tonePool;
+      if (['Calm', 'Happy', 'Engaged', 'Resting'].includes(emoHint)) tonePool = calmTones;
+      else if (['Distressed', 'Overwhelmed', 'Urgent'].includes(emoHint)) tonePool = distressTones;
+      else if (emoHint === 'Anxious') tonePool = anxiousTones;
+      else tonePool = toneSeeds;
+
+      var tone = tonePool[Math.floor(Math.random() * tonePool.length)];
+      var starter = sentenceStarters[Math.floor(Math.random() * sentenceStarters.length)];
+
+      var scoreHint = '';
+      if (emo && emo.scores) {
+        var sorted = Object.entries(emo.scores).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
+        scoreHint = ' Confidence scores: ' + sorted.map(function (e) { return e[0] + '=' + e[1]; }).join(', ') + '.';
+      }
+
+      var prompt = 'A non-verbal person just made a vocal expression. Their detected emotional state is: ' + emoHint + '.' + scoreHint + ' Audio analysis: ' + soundDesc + '. ' + tone + ' Start the sentence with "' + starter + '". IMPORTANT: The sentence emotion MUST match the detected state — if Calm, write something peaceful not distressed.';
+      if (hasVision) prompt += ' A camera image of their face is also attached.';
+      if (recentSentences.length > 0) {
+        prompt += ' CRITICAL: Do NOT repeat or closely paraphrase: ' + recentSentences.map(function (s) { return '"' + s + '"'; }).join(', ') + '. Write something completely different.';
+      }
+      return prompt;
+    }
+
+    async function callNvidia(m, emo) {
+      const procSub = document.getElementById('procSub');
+      procSub.textContent = 'Asking Llama AI...';
+
+      const sysPrompt = buildSystemPrompt();
+      const userPrompt = buildUserPrompt(m, emo, false);
+
+      // Send via local proxy to bypass CORS
+      const proxyUrl = window.location.origin + '/api/nvidia';
+      const body = JSON.stringify({
+        _nvidiaKey: NVIDIA_API_KEY,
+        model: 'meta/llama-3.3-70b-instruct',
+        messages: [
+          { role: 'system', content: sysPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 1.1,
+        top_p: 0.95,
+        max_tokens: 200,
+        stream: false
+      });
+
+      const ctrl = new AbortController();
+      const tid = setTimeout(function () { ctrl.abort(); }, API_TO);
+      var res;
+      try {
+        res = await fetch(proxyUrl, {
+          method: 'POST',
+          signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: body
+        });
+      } catch (e) {
+        clearTimeout(tid);
+        throw new Error('NVIDIA_NETWORK');
+      }
+      clearTimeout(tid);
+
+      if (!res.ok) {
+        console.warn('NVIDIA API error:', res.status);
+        throw new Error('NVIDIA_ERROR_' + res.status);
+      }
+
+      var data = await res.json();
+      var sentence = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!sentence) throw new Error('NVIDIA_EMPTY');
+      sentence = sentence.trim().replace(/^["']|["']$/g, '').trim();
+      return sentence;
+    }
+
+    async function callGeminiMultimodal(m, frameB64, audioB64, emo) {
+      var key = apiKeyInput.value.trim();
+      if (!key || !key.startsWith('AIza')) {
+        throw new Error('GEMINI_NO_KEY');
+      }
+
+      const procSub = document.getElementById('procSub');
+      var sysPrompt = buildSystemPrompt();
+      var soundDesc = describeSound(m);
+      var emoHint = emo ? emo.label : 'Unknown';
+      // Use emotion-matched tone pool so calm sounds get calm sentences
+      var _calmT = ['The sentence should express feeling peaceful or content.', 'The sentence should be about feeling safe and comfortable.', 'The sentence should express quiet happiness or gratitude.', 'The sentence should be about wanting to stay in this calm moment.'];
+      var _distT = ['The sentence should be about being in pain and needing help immediately.', 'The sentence should express feeling overwhelmed and needing things to stop.', 'The sentence should be about feeling scared and needing someone close.'];
+      var _anxT = ['The sentence should be about feeling worried or unsettled.', 'The sentence should express needing reassurance from someone trusted.', 'The sentence should be about feeling uncertain and wanting guidance.'];
+      var _tPool = ['Calm', 'Happy', 'Engaged', 'Resting'].includes(emoHint) ? _calmT : ['Distressed', 'Overwhelmed', 'Urgent'].includes(emoHint) ? _distT : emoHint === 'Anxious' ? _anxT : toneSeeds;
+      var tone = _tPool[Math.floor(Math.random() * _tPool.length)];
+
+      // Build a prompt that tells Gemini to LISTEN to the actual audio
+      var prompt;
+      if (audioB64) {
+        prompt = 'LISTEN carefully to the attached audio recording of a non-verbal person. This is a REAL recording — analyze the actual sounds you hear: crying, moaning, humming, laughing, screaming, whimpering, grunting, cooing, or any other vocalization. Pay attention to the tone, pitch, rhythm, breath patterns, intensity, and emotional quality of the sounds.';
+        if (frameB64) {
+          prompt += ' Also look at their facial expression in the attached image for additional emotional context.';
+        }
+        prompt += ' Our local analysis detected: emotional state = ' + emoHint + ', audio metrics = ' + soundDesc + '. You MUST strictly write a sentence that reflects the ' + emoHint + ' emotional state, using the audio only for nuanced flavor.';
+      } else {
+        prompt = 'A non-verbal person just made a vocal expression. Their detected emotional state is: ' + emoHint + '. Audio analysis: ' + soundDesc + '.';
+        if (frameB64) prompt += ' Also look at their facial expression in the attached image.';
+      }
+      prompt += ' ' + tone + ' Write one compassionate first-person sentence (starting with "I") that matches the detected emotional state — if the state is Calm, write something peaceful and content, NOT distressed or scared.';
+      if (recentSentences.length > 0) {
+        prompt += ' IMPORTANT: Do NOT repeat or closely paraphrase any of these previous sentences: ' + recentSentences.map(function (s) { return '"' + s + '"'; }).join(', ') + '. Generate something meaningfully different.';
+      }
+
+      // Build multimodal parts
+      var parts = [{ text: prompt }];
+      if (audioB64) {
+        var audioMime = 'audio/webm';
+        parts.push({ inline_data: { mime_type: audioMime, data: audioB64 } });
+      }
+      if (frameB64) {
+        parts.push({ inline_data: { mime_type: 'image/jpeg', data: frameB64 } });
+      }
+
+      var bodyObj = {
+        system_instruction: { parts: [{ text: sysPrompt }] },
+        contents: [{ parts: parts }],
+        generationConfig: { maxOutputTokens: 200, temperature: 0.85 }
+      };
+      var body = JSON.stringify(bodyObj);
+
+      // Use models that support audio input
+      var models = audioB64
+        ? ['gemini-2.0-flash', 'gemini-2.0-flash-lite']
+        : ['gemini-2.0-flash-lite', 'gemini-2.0-flash'];
+
+      for (var mi = 0; mi < models.length; mi++) {
+        var model = models[mi];
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(key);
+        procSub.textContent = (audioB64 ? 'Listening to audio' : 'Analyzing') + ' via ' + model + '...';
+
+        var ctrl = new AbortController();
+        var tid = setTimeout(function () { ctrl.abort(); }, API_TO);
+        var res;
+        try {
+          res = await fetch(url, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, body: body });
+        } catch (e) {
+          clearTimeout(tid);
+          continue;
+        }
+        clearTimeout(tid);
+
+        if (res.status === 429) {
+          console.warn('429 on ' + model);
+          if (mi < models.length - 1) {
+            procSub.textContent = model + ' rate limited — trying next...';
+            await new Promise(function (r) { setTimeout(r, 2000); });
+            continue;
+          }
+          throw new Error('GEMINI_RATELIMIT');
+        }
+        if (res.status === 400 && audioB64) {
+          // Audio might have been rejected — retry without audio
+          console.warn('400 on ' + model + ' with audio, retrying text-only');
+          return await callGeminiMultimodal(m, frameB64, null, emo);
+        }
+        if (!res.ok) continue;
+
+        var data = await res.json();
+        var sentence = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+        if (sentence) return sentence.trim().replace(/^["']|["']$/g, '').trim();
+      }
+      throw new Error('GEMINI_FAIL');
+    }
+
+    async function callGemini(m, frameB64, audioB64, emo) {
+      var procSub = document.getElementById('procSub');
+
+      // STRATEGY:
+      // 1. PRIMARY: Send actual audio (+ optional face) to Gemini for REAL understanding
+      // 2. FALLBACK: Use NVIDIA Llama with text metrics if Gemini is rate-limited
+
+      // Try Gemini with actual audio first (most accurate)
+      var key = apiKeyInput.value.trim();
+      if (key && key.startsWith('AIza')) {
+        try {
+          procSub.textContent = audioB64 ? 'Sending audio to Gemini for analysis...' : 'Analyzing with Gemini...';
+          return await callGeminiMultimodal(m, frameB64, audioB64, emo);
+        } catch (e) {
+          console.warn('Gemini multimodal failed:', e.message);
+          procSub.textContent = 'Gemini unavailable, using backup AI...';
+        }
+      }
+
+      // Fallback: NVIDIA Llama with text-based metrics (less accurate but no rate limits)
+      try {
+        return await callNvidia(m, emo);
+      } catch (e) {
+        console.warn('NVIDIA failed:', e.message);
+      }
+
+      throw new Error('Could not reach any AI service. Please check your internet connection and try again.');
+    }
+
+    async function speakSentence(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.rate = 0.87; utt.pitch = 1.0; utt.volume = 1.0;
+
+      const pick = vs =>
+        vs.find(v => ['Samantha', 'Karen', 'Moira', 'Victoria', 'Fiona', 'Allison', 'Ava', 'Susan'].some(n => v.name.includes(n)))
+        || vs.find(v => v.lang === 'en-GB') || vs.find(v => v.lang === 'en-US')
+        || vs.find(v => v.lang.startsWith('en')) || vs[0] || null;
+
+      const vs = window.speechSynthesis.getVoices();
+      if (vs.length > 0) { const v = pick(vs); if (v) utt.voice = v; }
+      else await new Promise(res => {
+        window.speechSynthesis.onvoiceschanged = () => {
+          const v = pick(window.speechSynthesis.getVoices());
+          if (v) utt.voice = v;
+          window.speechSynthesis.onvoiceschanged = null; res();
+        };
+        setTimeout(res, 1000);
+      });
+
+      const sr = document.getElementById('speakRow');
+      utt.onstart = () => { isSpeaking = true; sr.classList.add('on'); };
+      utt.onend = () => { isSpeaking = false; sr.classList.remove('on'); };
+      utt.onerror = (e) => { isSpeaking = false; sr.classList.remove('on'); console.error('TTS:', e.error); };
+      window.speechSynthesis.speak(utt);
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(console.error);
+    }
+
+    function showError(msg) {
+      document.getElementById('errMsg').textContent = msg;
+      setPanel('error');
+      const box = document.getElementById('errBox');
+      box.style.animation = 'none';
+      requestAnimationFrame(() => { box.style.animation = 'cardShake 0.5s ease-in-out'; });
+    }
+
+    function resetIdle() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      document.getElementById('speakRow').classList.remove('on');
+      volSamples = []; freqSamples = []; currentSentence = '';
+      document.getElementById('resultSentence').textContent = '';
+      setPanel('idle');
+    }
+
+    // ══════════════════════════════════════════
+    // BUTTON EVENTS
+    // ══════════════════════════════════════════
+    function handleStart(e) {
+      e.preventDefault();
+      if (appState === 'recording' || appState === 'processing') return;
+      if (!apiKeyInput.value.trim()) { openSettings(); return; }
+      startRec();
+    }
+    function handleStop(e) {
+      e.preventDefault();
+      if (!isRec) return;
+      stopRec();
+    }
+
+    recordBtn.addEventListener('mousedown', handleStart);
+    recordBtn.addEventListener('mouseup', handleStop);
+    recordBtn.addEventListener('mouseleave', (e) => { if (isRec) handleStop(e); });
+    recordBtn.addEventListener('touchstart', handleStart, { passive: false });
+    recordBtn.addEventListener('touchend', handleStop, { passive: false });
+    recordBtn.addEventListener('touchcancel', handleStop, { passive: false });
+
+    document.getElementById('speakAgainBtn').addEventListener('click', () => { if (currentSentence) speakSentence(currentSentence); });
+    document.getElementById('newBtn').addEventListener('click', resetIdle);
+    document.getElementById('errRetryBtn').addEventListener('click', resetIdle);
+    document.getElementById('errBackBtn').addEventListener('click', resetIdle);
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      if (!currentSentence) return;
+      navigator.clipboard.writeText(currentSentence).then(() => {
+        const b = document.getElementById('copyBtn');
+        b.classList.add('success');
+        setTimeout(() => b.classList.remove('success'), 2000);
+      }).catch(() => { });
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      if (!currentSentence) return;
+      if (navigator.share) {
+        navigator.share({ title: 'Voice Mirror', text: currentSentence, url: window.location.href }).catch(() => { });
+      } else {
+        navigator.clipboard.writeText(currentSentence).then(() => {
+          const b = document.getElementById('shareBtn');
+          b.classList.add('success');
+          setTimeout(() => b.classList.remove('success'), 2000);
+        }).catch(() => { });
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!('speechSynthesis' in window)) return;
+      if (document.hidden && isSpeaking) window.speechSynthesis.pause();
+      else if (!document.hidden && isSpeaking) window.speechSynthesis.resume();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (audioStream) audioStream.getTracks().forEach(t => t.stop());
+      if (camStream) camStream.getTracks().forEach(t => t.stop());
+      if (audioCtx && audioCtx.state !== 'closed') audioCtx.close().catch(() => { });
+    });
+
+    // ══════════════════════════════════════════
+    // SCROLL REVEAL (landing page)
+    // ══════════════════════════════════════════
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // ══════════════════════════════════════════
+    // DEMO SENTENCE CAROUSEL (landing)
+    // ══════════════════════════════════════════
+    const demoSentences = [
+      { text: '"I am in a lot of pain right now and I need help immediately."', emo: 'Distressed' },
+      { text: '"I am scared and I need someone I trust to stay close to me."', emo: 'Anxious' },
+      { text: '"I am completely overwhelmed and I really need everything to stop."', emo: 'Overwhelmed' },
+      { text: '"I feel happy right now and I want you to know that I feel safe."', emo: 'Calm' },
+      { text: '"I feel frustrated because I cannot explain what is happening inside me."', emo: 'Anxious' },
+      { text: '"I am excited and I want to share something with you right now."', emo: 'Engaged' },
+    ];
+    let demoIdx = 0;
+    const demoEl = document.getElementById('demoSentence');
+    const demoEmoEl = document.querySelector('.demo-emotion-tag');
+
+    setInterval(() => {
+      demoIdx = (demoIdx + 1) % demoSentences.length;
+      const d = demoSentences[demoIdx];
+      demoEl.style.opacity = '0';
+      demoEl.style.transform = 'translateY(8px)';
+      demoEl.style.transition = 'opacity 0.4s, transform 0.4s';
+      setTimeout(() => {
+        demoEl.textContent = d.text;
+        const tagDot = demoEmoEl.querySelector('.demo-tag-dot');
+        demoEmoEl.lastChild.textContent = d.emo;
+        demoEl.style.opacity = '1'; demoEl.style.transform = 'translateY(0)';
+      }, 400);
+    }, 3500);
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+
+</html>
