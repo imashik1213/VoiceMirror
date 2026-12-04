@@ -3366,7 +3366,8 @@
       const userPrompt = buildUserPrompt(m, emo, false);
 
       // Send via local proxy to bypass CORS
-      const proxyUrl = window.location.origin + '/api/nvidia';
+      const baseUrl = window.location.protocol === 'file:' ? 'http://localhost:3000' : window.location.origin;
+      const proxyUrl = baseUrl + '/api/nvidia';
       const body = JSON.stringify({
         _nvidiaKey: NVIDIA_API_KEY,
         model: 'meta/llama-3.3-70b-instruct',
